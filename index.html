@@ -2941,6 +2941,89 @@ body.lgview-race #panel-lineups > :not(.lg-switch):not(.race-wrap):not(.tab-empt
 #hq .lg-extras #leagueStepLabel{border-radius:12px!important;font-weight:600!important}
 #hq .league-check{border-radius:12px!important}
 #hq .lv-wp,#hq .ti-gain,#hq .ti-odds,#hq .tp-chip,#hq .chance-tag,#hq .mt-verdict{font-weight:700!important}
+
+/* ---- Playoff race: scenarios, path to a bye, sortable table, league filters ---- */
+.race-table th[data-race-sort]{cursor:pointer;user-select:none}
+.race-table th.sorted{color:var(--text)}
+.race-table th.byecol,.race-table tbody td:nth-child(n+10):nth-child(-n+14){background:color-mix(in srgb,var(--surface) 92%,var(--text) 8%)}
+.rt.dim{background:var(--surface2,var(--surface));color:var(--text-dim);border:1px solid var(--line)}
+.sc-lg{display:flex;flex-direction:column;border-top:1px solid var(--line);padding:9px 0 2px;margin-top:4px}
+.sc-lg small,.gd-sc-name small{font:500 12px 'Inter',sans-serif;color:var(--text-dim)}
+.sc-line{display:grid;grid-template-columns:62px 1fr;gap:8px;font:500 13px/1.45 'Inter',sans-serif;color:var(--text);padding:3px 0}
+.sc-line .sc-k{font:700 11px 'Inter',sans-serif;color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em;padding-top:2px}
+.sc-line.clinch>span:last-child{color:var(--good)}
+.sc-line.no>span:last-child{color:var(--text-dim)}
+.bp-lg{border-top:1px solid var(--line)}
+.bp-lg>summary{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:44px;cursor:pointer;list-style:none}
+.bp-lg>summary::-webkit-details-marker{display:none}
+.bp-title{font:700 14px 'Inter',sans-serif;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bp-odds{font:700 13px 'Inter',sans-serif;color:var(--text-dim);flex-shrink:0}
+.bp-head,.bp-row{display:grid;grid-template-columns:minmax(0,1.6fr) .9fr 1fr .9fr;gap:8px;align-items:center}
+.bp-head{font:700 10.5px 'Inter',sans-serif;color:var(--text-dim);text-transform:uppercase;letter-spacing:.04em;padding:4px 0}
+.bp-row{border-top:1px solid var(--line);min-height:42px;font:600 12.5px 'Inter',sans-serif;color:var(--text);font-variant-numeric:tabular-nums}
+.bp-name{display:flex;flex-direction:column;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.bp-name small{color:var(--text-dim);font-weight:500}
+.bp-sub{font:700 12px 'Inter',sans-serif;color:var(--text);margin:10px 0 6px}
+.bp-sub small{color:var(--text-dim);font-weight:500}
+.bp-sched{display:flex;flex-wrap:wrap;gap:6px}
+.bp-wk{display:inline-flex;flex-direction:column;font:500 12px 'Inter',sans-serif;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:5px 9px;max-width:160px}
+.bp-wk b{font:700 10.5px 'Inter',sans-serif;color:var(--text-dim);text-transform:uppercase}
+.bp-wk small{color:var(--text-dim)}
+.bp-wk.rival{border-color:var(--warn,var(--amber));background:var(--warn-soft,rgba(245,158,11,.12))}
+.bp-big{font:500 13px 'Inter',sans-serif;color:var(--text);margin:10px 0 6px}
+.bp-lg .pos,.lgd-path .pos,.gd-race .pos{color:var(--good)} .bp-lg .neg,.lgd-path .neg,.gd-race .neg{color:var(--bad)} .bp-lg .dim,.lgd-path .dim{color:var(--text-dim)}
+.lgd-scen{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.lgd-scen-h{font:700 13px 'Inter',sans-serif;color:var(--text);margin-bottom:4px}
+.lgd-path{margin-top:8px;padding:8px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line)}
+.lgd-path>summary{font:700 13px 'Inter',sans-serif;color:var(--text);cursor:pointer;min-height:32px;display:flex;align-items:center}
+.lg-filters{margin:0 0 8px}
+.lg-filters .race-filters{margin:4px 0 4px}
+.lg-filters-clear{background:none;border:none;color:var(--info2,var(--accent));font:700 12.5px 'Inter',sans-serif;cursor:pointer;padding:4px 0}
+.fin-roi{font:700 13px 'Inter',sans-serif;opacity:.85}
+.fin-best{font-size:15px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ps-scope{font:600 12.5px 'Inter',sans-serif;color:var(--text-dim);margin:0 0 8px}
+.ps-scope small{font-weight:500}
+/* ---- Game Day: clinch card, bye race, compact rooting guide ---- */
+.gd-race{display:flex;flex-direction:column;gap:10px;max-width:1100px;margin:10px auto 0;padding:0 24px}
+.gd-sc{border-top:1px solid var(--line)}
+.gd-sc>summary{display:flex;align-items:center;gap:10px;min-height:46px;cursor:pointer;list-style:none;padding:4px 0}
+.gd-sc>summary::-webkit-details-marker{display:none}
+.gd-sc-name{display:flex;flex-direction:column;flex:1;min-width:0;font:700 14px 'Inter',sans-serif;color:var(--text);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.gd-sc-line{flex-shrink:1;text-align:right;font:600 12.5px 'Inter',sans-serif;color:var(--text);max-width:58%}
+.gd-sc-body{padding:0 0 8px}
+.br-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.br-h{font:800 13px 'Inter',sans-serif;margin:4px 0}
+.br-h.for{color:var(--good)} .br-h.against{color:var(--bad)}
+.br-row{border-top:1px solid var(--line)}
+.br-row>summary{display:flex;align-items:center;gap:8px;min-height:48px;cursor:pointer;list-style:none}
+.br-row>summary::-webkit-details-marker{display:none}
+.br-row .pos-tag{width:34px!important;flex-shrink:0}
+.br-name{flex:1;min-width:0;font:700 14px 'Inter',sans-serif;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.br-name small{display:block;font:500 11.5px 'Inter',sans-serif;color:var(--text-dim)}
+.br-n{display:flex;flex-direction:column;align-items:flex-end;font:800 15px 'Inter',sans-serif;font-variant-numeric:tabular-nums}
+.br-n small{font:600 10px 'Inter',sans-serif;color:var(--text-dim)}
+.br-row.for .br-n{color:var(--good)} .br-row.against .br-n{color:var(--bad)}
+.br-lgs{padding:0 0 8px 42px}
+.br-lg{display:flex;justify-content:space-between;gap:8px;font:600 12.5px 'Inter',sans-serif;color:var(--text);padding:4px 0}
+.br-lg span{display:flex;flex-direction:column;min-width:0}
+.br-lg small{color:var(--text-dim);font-weight:500}
+.gr-row{border:1px solid var(--line);border-radius:12px;margin-bottom:6px;background:var(--surface)}
+.gr-row>summary{display:flex;flex-direction:column;gap:5px;padding:8px 10px;cursor:pointer;list-style:none}
+.gr-row>summary::-webkit-details-marker{display:none}
+.gr-top{display:flex;align-items:center;gap:8px}
+.gr-game{font:700 13px 'Inter',sans-serif;color:var(--text);flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gr-clock{font:600 11.5px 'Inter',sans-serif;color:var(--text-dim);flex-shrink:0}
+.gr-v{font:800 10.5px 'Inter',sans-serif;border-radius:999px;padding:2px 8px;flex-shrink:0}
+.gr-v.good{background:var(--good-soft,rgba(34,197,94,.15));color:var(--good)}
+.gr-v.bad{background:var(--bad-soft,rgba(239,68,68,.15));color:var(--bad)}
+.gr-v.even,.gr-v.pre{background:var(--surface2,var(--surface));color:var(--text-dim)}
+.gr-chips{display:flex;flex-wrap:wrap;gap:4px}
+.gr-chip{font:700 11px 'Inter',sans-serif;border-radius:999px;padding:2px 7px}
+.gr-chip.for{background:var(--good-soft,rgba(34,197,94,.15));color:var(--good)}
+.gr-chip.against{background:var(--bad-soft,rgba(239,68,68,.15));color:var(--bad)}
+.gr-more{font:600 11px 'Inter',sans-serif;color:var(--text-dim);padding:2px 4px}
+.gr-body{padding:0 10px 8px}
+@media (max-width:760px){.gd-race{padding:0 14px}.br-cols{grid-template-columns:1fr}.lg-filters .race-filters{grid-template-columns:1fr 1fr}.sc-line{grid-template-columns:54px 1fr}.gd-sc>summary{flex-wrap:wrap}.gd-sc-line{max-width:100%;text-align:left}}
 </style>
 
 </head>
@@ -3221,6 +3304,7 @@ body.lgview-race #panel-lineups > :not(.lg-switch):not(.race-wrap):not(.tab-empt
         <button type="button" data-filter="action" class="bf-action">⚠ To fix <span class="bf-count">0</span></button>
         <button type="button" data-filter="good" class="bf-good">✓ Set <span class="bf-count">0</span></button>
       </div>
+      <div class="lg-filters" id="lgFilters"></div>
       <div class="board" id="board"></div>
       <div class="empty-state" id="emptyState" style="display:none;">No leagues selected.</div>
     </div>
@@ -3234,7 +3318,7 @@ body.lgview-race #panel-lineups > :not(.lg-switch):not(.race-wrap):not(.tab-empt
       <div id="gameRootingList"></div>
       <div style="height:18px"></div>
       <div class="sidebar-title">🎯 Root Against</div>
-      <div class="sidebar-sub">Opponent starters across your selected leagues. Higher counts = more of your matchups depend on that player doing poorly.</div>
+      <div class="sidebar-sub">Opponent starters you don't own in any league. Higher counts = more of your matchups depend on that player doing poorly.</div>
       <div id="rootAgainstList"></div>
       <div style="height:18px"></div>
       <div class="sidebar-title">🔗 Your Overlap</div>
@@ -3292,11 +3376,13 @@ body.lgview-race #panel-lineups > :not(.lg-switch):not(.race-wrap):not(.tab-empt
       <div class="race-card" id="raceClinch"></div>
       <div class="race-card" id="raceSwingPO"></div>
       <div class="race-card" id="raceSwingBye"></div>
+      <div class="race-card" id="raceScen"></div>
       <div class="race-card"><div class="race-h">Every league <span class="race-count" id="raceCount"></span></div>
         <div class="race-filters" id="raceFilters"></div>
         <div class="race-scroll"><table class="race-table" id="raceTable"></table></div>
-        <div class="race-sub">Magic # = your wins plus the chasing team's losses still needed to lock the spot. Swing = your odds with a win minus with a loss.</div></div>
+        <div class="race-sub">Tap a column to sort. Magic # = your wins plus the chasing team's losses still needed to lock the spot. Swing = your odds with a win minus with a loss.</div></div>
       <div class="race-card" id="raceTargets"></div>
+      <div class="race-card" id="racePath"></div>
       <div class="race-inj" id="raceInjuries"></div>
     </div>
     <div class="po-wrap" id="playoffWrap"><details class="po-card" id="playoffCard" open><summary>🏆 Playoff picture <span id="poSummary" class="po-summary"></span></summary><div id="playoffList"></div></details></div>
@@ -3337,6 +3423,7 @@ body.lgview-race #panel-lineups > :not(.lg-switch):not(.race-wrap):not(.tab-empt
       <div id="liveList"></div>
     </div></div>
     <div class="root-scope" id="rootScope"></div>
+    <div class="gd-race" id="gdRace"></div>
     <div class="gd-grid" id="gdGrid"></div></section>
   <section class="hq-panel" id="panel-trades" role="tabpanel"><div class="tab-empty">Load your leagues to find trades. Paste Flock rankings in Settings first.</div></section>
   <section class="hq-panel" id="panel-waivers" role="tabpanel"><div class="more-switch"><button type="button" data-tab="waivers">🧲 Waivers</button><button type="button" data-tab="finances">💰 Finances</button><button type="button" data-tab="settings">⚙️ Settings</button></div><div class="tab-empty">Load your leagues to check the waiver wire and track claims.</div></section>
@@ -3367,7 +3454,7 @@ body.lgview-race #panel-lineups > :not(.lg-switch):not(.race-wrap):not(.tab-empt
     </div>
     <div class="settings-card" id="settingsSeasonOut">
       <div class="settings-title">🩼 Out for the season</div>
-      <div class="settings-sub">Playoff odds take away about 55% of these players' points per week from whichever team has them. Sleeper injury notes that say ACL, Achilles, ruptured or torn count automatically. Saved only on this device.</div>
+      <div class="settings-sub">Playoff odds take away 55% of what these players scored per week from every team that started them (the team that has him now and any team that dropped or traded him); a replacement makes up the other 45%. Affected leagues say "without [player]". Saved only on this device.</div>
       <div id="seasonOutBody"></div>
     </div>
     <div class="settings-card" id="settingsFlock"><div class="settings-title">🦆 Flock rankings</div><div class="settings-sub">Used by the Trades tab. Saved only on this device.</div></div>
@@ -3378,6 +3465,290 @@ body.lgview-race #panel-lineups > :not(.lg-switch):not(.race-wrap):not(.tab-empt
     </div>
   </section>
 </main>
+<script id="fhqPure">
+// ================= PURE MATH (no page, no network) =================
+// Everything in this block is plain functions so it can run in the background worker and in the
+// tests (tests/pure.test.js loads this exact block from index.html).
+//  • each team scores Normal(mean, sd) a week. mean = its points per week blended toward the league
+//    average: (g·avg + 3·leagueAvg)/(g + 3), minus 55% of what any season-ending injured player
+//    scored for it per week. sd = max(14, 20% of the league average).
+//  • real remaining schedule from Sleeper; the median game (top half of scores wins) when the league
+//    uses it; standings = most wins, then points for (ties are not half-wins).
+//  • bracket: fixed seeding (no reseeding), top seeds get byes, 3rd-place game for the semifinal losers.
+const RACE_SIMS = 3000, HIST_SIMS = 400, BLEND_WEEKS = 3, INJURY_CUT = 0.55;
+
+function raceRng(seed) {                       // mulberry32: fast, seedable, stable results
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6D2B79F5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function raceNormal(rng) {                     // Box–Muller, two draws per pair of uniforms
+  let spare = null;
+  return () => {
+    if (spare !== null) { const s = spare; spare = null; return s; }
+    let u = 0; while (u === 0) u = rng();
+    const r = Math.sqrt(-2 * Math.log(u)), t = 2 * Math.PI * rng();
+    spare = r * Math.sin(t);
+    return r * Math.cos(t);
+  };
+}
+function raceSeed(str) { let h = 2166136261; for (const c of String(str)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+// ---------- team strength ----------
+// scores[i] = team i's weekly points so far; cuts[i] = points per week to take away (injuries).
+function raceModelFrom(scores, cuts) {
+  const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
+  const all = scores.flat();
+  const lgAvg = all.length ? avg(all) : 110;
+  const sd = Math.max(14, 0.2 * lgAvg);
+  const mean = scores.map((a, i) => (a.length ? (a.length * avg(a) + BLEND_WEEKS * lgAvg) / (a.length + BLEND_WEEKS) : lgAvg) - ((cuts && cuts[i]) || 0));
+  return { mean, sd, lgAvg };
+}
+// Season-ending injuries: for every team that started him, 55% of the points he scored for that team
+// per week it played (a replacement gets back the other 45%). weeks[w] = Sleeper matchups of week w.
+function raceInjuryCuts(weeks, rids, upto, isOut) {
+  const idx = new Map(rids.map((r, i) => [r, i])), games = rids.map(() => 0), by = {};
+  for (let w = 1; w <= upto; w++) (weeks[w] || []).forEach(m => {
+    const i = idx.get(m.roster_id);
+    if (i == null) return;
+    if ((+m.points || 0) > 0) games[i]++;
+    (m.starters || []).forEach((pid, j) => {
+      if (!pid || pid === '0' || !isOut(pid)) return;
+      const pts = Array.isArray(m.starters_points) && m.starters_points[j] != null ? +m.starters_points[j] : +((m.players_points || {})[pid] || 0);
+      if (pts > 0) { const k = i + ':' + pid; by[k] = (by[k] || 0) + pts; }
+    });
+  });
+  return Object.entries(by).map(([k, pts]) => {
+    const [i, pid] = [Number(k.slice(0, k.indexOf(':'))), k.slice(k.indexOf(':') + 1)];
+    return { i, pid, cut: games[i] ? INJURY_CUT * pts / games[i] : 0 };
+  }).filter(x => x.cut > 0);
+}
+const SEASON_OUT_ALWAYS = ['Puka Nacua', 'Terry McLaurin'];
+const SEASON_OUT_STATUS_RE = /^(out|doubtful|ir|pup|nfi|dnr|sus)\b/i;
+const SEASON_ENDING_RE = /\bACL\b|achilles|ruptur|\btorn\b|season/i;
+// Counted automatically only when Sleeper lists him Out/Doubtful/IR/PUP/NFI/DNR/Sus AND the injury
+// notes say ACL, Achilles, ruptured, torn or season. Questionable never counts.
+function seasonEndingAuto(p) {
+  if (!p) return false;
+  const s = String(p.injury_status || '').trim();
+  if (!s || /^q/i.test(s) || !SEASON_OUT_STATUS_RE.test(s)) return false;
+  return SEASON_ENDING_RE.test(`${p.injury_notes || ''} ${p.injury_body_part || ''}`);
+}
+
+// ---------- exact clinch math ----------
+// W[]: wins now; left: games each team has left (×2 with a median game).
+// Clinched = fewer than `slots` rivals can still reach my win total (ties count against me).
+function raceClinched(w, me, slots, left) {
+  let c = 0;
+  for (let i = 0; i < w.length; i++) if (i !== me && w[i] + left >= w[me]) c++;
+  return c < slots;
+}
+// Out = at least `slots` rivals already have more wins than I can reach.
+function raceEliminated(W, me, slots, left) {
+  let c = 0;
+  for (let i = 0; i < W.length; i++) if (i !== me && W[i] > W[me] + left) c++;
+  return c >= slots;
+}
+// Magic number = my wins + the chasing team's losses still needed:
+//   max(0, (Nth-highest other team's wins + games left) + 1 − my wins)
+function raceMagic(W, me, slots, left) {
+  if (!slots) return null;
+  const others = W.filter((_, i) => i !== me).sort((a, b) => b - a);
+  if (others.length < slots) return 0;
+  return Math.max(0, Math.ceil(others[slots - 1] + left + 1 - W[me]));
+}
+// This week's clinch scenarios. pairs = this week's games as [i, j] team indexes (null if unknown).
+// For each way I can win (median leagues: win + beat the median, or win only) says whether it
+// clinches outright, which rivals have to lose, or that it can't clinch. A rival "loses" = loses his
+// head-to-head game; in median leagues he is assumed to still beat the median. Two rivals who play
+// each other can't both lose. Ties count against me.
+function raceClinchScenarios(W, me, slots, left, gpw, pairs) {
+  if (!slots) return null;
+  if (raceClinched(W, me, slots, left)) return { status: 'clinched', outcomes: [] };
+  if (raceEliminated(W, me, slots, left)) return { status: 'out', outcomes: [] };
+  if (left < gpw) return { status: 'open', outcomes: [] };
+  const oppOf = new Map();
+  (pairs || []).forEach(([a, b]) => { oppOf.set(a, b); oppOf.set(b, a); });
+  if (pairs && !oppOf.has(me)) return { status: 'open', outcomes: [] };     // no game for me this week
+  const opp = oppOf.has(me) ? oppOf.get(me) : -1;
+  const plays = i => !pairs || oppOf.has(i);
+  const after = left - gpw;
+  const check = (gain, medBest) => {
+    const target = W[me] + gain;
+    let sure = 0; const need = [];
+    for (let i = 0; i < W.length; i++) {
+      if (i === me) continue;
+      const lossMax = W[i] + medBest + after;          // loses his game this week, best case after that
+      const winMax = W[i] + (plays(i) ? 1 : 0) + medBest + after;
+      if (i === opp || !plays(i)) { if (lossMax >= target) sure++; continue; }
+      if (winMax < target) continue;                   // can't catch me even if he wins out
+      if (lossMax >= target) { sure++; continue; }      // reaches me even with a loss
+      need.push(i);
+    }
+    const mayWin = slots - 1 - sure;                   // how many of `need` can still win
+    if (mayWin < 0) return { kind: 'no' };
+    const n = need.length - mayWin;
+    if (n <= 0) return { kind: 'clinch' };
+    const inNeed = new Set(need);
+    const paired = (pairs || []).filter(([a, b]) => inNeed.has(a) && inNeed.has(b)).length;
+    if (n > need.length - paired) return { kind: 'no' };
+    return { kind: 'need', n, teams: need.slice().sort((a, b) => W[b] - W[a]).map(i => ({ i, opp: oppOf.has(i) ? oppOf.get(i) : -1 })) };
+  };
+  const ways = gpw === 2 ? [['Win and beat the median', 2], ['Win only', 1]] : [['Win', 1]];
+  const outcomes = ways.map(([label, gain]) => {
+    const r = check(gain, gpw === 2 ? 1 : 0);
+    if (r.kind === 'no' && gpw === 2 && check(gain, 0).kind !== 'no') r.medianHelp = true;   // only if rivals also lose the median
+    return { label, gain, ...r };
+  });
+  return { status: 'open', opp, outcomes, winIn: outcomes.some(o => o.gain === 1 && o.kind === 'clinch') };
+}
+// Final win totals that give ~50% / ~80% / a guaranteed bye.
+function raceByeTargets(finalW, W, me, byes, left) {
+  if (!byes) return null;
+  const keys = Object.keys(finalW).map(Number).sort((a, b) => a - b);
+  const pick = q => { for (const t of keys) { const [c, b] = finalW[t]; if (c >= 20 && b / c >= q) return t; } return null; };
+  let sure = null;
+  for (let t = Math.ceil(W[me]); t <= W[me] + left; t++) {
+    if (W.filter((w, i) => i !== me && w + left >= t).length < byes) { sure = t; break; }
+  }
+  return { t50: pick(0.5), t80: pick(0.8), sure };
+}
+// Path to a bye: rivals still in reach either way, games ahead/behind, points-for edge, and the weeks
+// I still play each one. mySched = [{ week, opp }] for my remaining games.
+function raceByePath(W, PF, me, byes, left, mySched) {
+  if (!byes) return null;
+  const order = W.map((_, i) => i).sort((a, b) => (W[b] - W[a]) || (PF[b] - PF[a]));
+  const top = new Set(order.slice(0, byes + 3));
+  const rivals = order.filter(i => i !== me && (top.has(i) || W[i] >= W[me]) && W[i] + left >= W[me] && W[me] + left >= W[i])
+    .slice(0, 6).map(i => ({ i, w: W[i], ahead: W[i] - W[me], pfEdge: PF[me] - PF[i], weeks: mySched.filter(g => g.opp === i).map(g => g.week) }));
+  const ids = new Set(rivals.map(r => r.i));
+  let big = null;
+  rivals.forEach(r => r.weeks.forEach(wk => {
+    const d = Math.abs(r.ahead);
+    if (!big || d < big.d || (d === big.d && wk < big.week)) big = { i: r.i, week: wk, d };
+  }));
+  return { rivals, sched: mySched.map(g => ({ ...g, rival: ids.has(g.opp) })), biggest: big };
+}
+
+// ---------- the season, many times ----------
+function raceRandomPairs(n, rng) {
+  const a = Array.from({ length: n }, (_, i) => i);
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  const out = []; for (let i = 0; i + 1 < n; i += 2) out.push([a[i], a[i + 1]]);
+  return out;
+}
+// Seed slots of a standard bracket: 8 → [1,8,4,5,2,7,3,6]. Seeds past the field are byes.
+function raceBracketOrder(size) { let o = [1]; while (o.length < size) { const n = o.length * 2; o = o.flatMap(s => [s, n + 1 - s]); } return o; }
+// seeds: team indexes in seed order. Returns [1st, 2nd, 3rd] (-1 when there is no such place).
+function racePlayBracket(seeds, mean, sd, z) {
+  const P = seeds.length;
+  if (P < 2) return [P ? seeds[0] : -1, -1, -1];
+  const size = 2 ** Math.ceil(Math.log2(P));
+  const game = (a, b) => { const sa = mean[a] + sd * z(), sb = mean[b] + sd * z(); return sa >= sb ? [a, b] : [b, a]; };
+  let round = raceBracketOrder(size).map(s => s <= P ? seeds[s - 1] : -1), semiLosers = [];
+  while (round.length > 2) {
+    const next = [], losers = [];
+    for (let i = 0; i < round.length; i += 2) {
+      const a = round[i], b = round[i + 1];
+      if (a < 0) next.push(b); else if (b < 0) next.push(a);
+      else { const [w, l] = game(a, b); next.push(w); losers.push(l); }
+    }
+    if (round.length === 4) semiLosers = losers;
+    round = next;
+  }
+  const [c, r] = game(round[0], round[1]);
+  const t = semiLosers.length === 2 ? game(semiLosers[0], semiLosers[1])[0] : semiLosers.length === 1 ? semiLosers[0] : -1;
+  return [c, r, t];
+}
+// input: { n, W[], PF[], mean[], sd, schedule: (array of [i,j] pairs | null)[], median, P, byes, me, sims, seed }
+// Besides my odds, it records for every team how my odds move when that team wins vs. loses its
+// game this week (tWin/tLoss = counts, *Bye/*Po = how often I got a bye / made it in those seasons).
+function raceSimulate(inp) {
+  const { n, mean, sd, schedule, median, P, byes, me } = inp;
+  const sims = inp.sims || RACE_SIMS;
+  const rng = raceRng(inp.seed || 1), z = raceNormal(rng);
+  const gpw = median ? 2 : 1, weeks = schedule.length, half = Math.floor(n / 2);
+  const w = new Float64Array(n), pf = new Float64Array(n), sc = new Float64Array(n), wk1 = new Int8Array(n);
+  const order = Array.from({ length: n }, (_, i) => i), byScore = order.slice();
+  const tWin = new Array(n).fill(0), tWinBye = new Array(n).fill(0), tWinPo = new Array(n).fill(0);
+  const tLoss = new Array(n).fill(0), tLossBye = new Array(n).fill(0), tLossPo = new Array(n).fill(0);
+  const out = { sims, po: 0, bye: 0, p1: 0, p2: 0, p3: 0,
+    win: { n: 0, po: 0, bye: 0 }, loss: { n: 0, po: 0, bye: 0 },
+    clinchNext: 0, byeClinchNext: 0, finalW: {}, tWin, tWinBye, tWinPo, tLoss, tLossBye, tLossPo };
+  for (let s = 0; s < sims; s++) {
+    for (let i = 0; i < n; i++) { w[i] = inp.W[i]; pf[i] = inp.PF[i]; wk1[i] = -1; }
+    for (let k = 0; k < weeks; k++) {
+      for (let i = 0; i < n; i++) { const x = mean[i] + sd * z(); sc[i] = x > 0 ? x : 0; pf[i] += sc[i]; }
+      const pairs = schedule[k] || raceRandomPairs(n, rng);
+      for (let p = 0; p < pairs.length; p++) {
+        const a = pairs[p][0], b = pairs[p][1];
+        if (sc[a] > sc[b]) w[a]++; else if (sc[b] > sc[a]) w[b]++;
+        if (k === 0) { wk1[a] = sc[a] > sc[b] ? 1 : 0; wk1[b] = sc[b] > sc[a] ? 1 : 0; }
+      }
+      if (median) {
+        byScore.sort((x, y) => sc[y] - sc[x]);
+        for (let r = 0; r < half; r++) w[byScore[r]]++;
+      }
+      if (k === 0) {
+        const left = (weeks - 1) * gpw;
+        if (raceClinched(w, me, P, left)) out.clinchNext++;
+        if (byes && raceClinched(w, me, byes, left)) out.byeClinchNext++;
+      }
+    }
+    order.sort((a, b) => (w[b] - w[a]) || (pf[b] - pf[a]));
+    const rank = order.indexOf(me) + 1;
+    const inPO = rank <= P, gotBye = byes > 0 && rank <= byes;
+    if (inPO) out.po++;
+    if (gotBye) out.bye++;
+    if (inPO) {
+      const [c, r, t] = racePlayBracket(order.slice(0, P), mean, sd, z);
+      if (c === me) out.p1++; else if (r === me) out.p2++; else if (t === me) out.p3++;
+    }
+    const key = w[me];
+    const fw = out.finalW[key] || (out.finalW[key] = [0, 0]);
+    fw[0]++; if (gotBye) fw[1]++;
+    if (wk1[me] >= 0) {
+      const br = wk1[me] ? out.win : out.loss;
+      br.n++; if (inPO) br.po++; if (gotBye) br.bye++;
+    }
+    for (let i = 0; i < n; i++) {
+      if (wk1[i] === 1) { tWin[i]++; if (gotBye) tWinBye[i]++; if (inPO) tWinPo[i]++; }
+      else if (wk1[i] === 0) { tLoss[i]++; if (gotBye) tLossBye[i]++; if (inPO) tLossPo[i]++; }
+    }
+  }
+  return out;
+}
+// My bye (or playoff) odds when team i wins this week minus when it loses (null if unknown).
+function raceTeamSwing(sim, i, kind) {
+  const a = sim.tWin[i], b = sim.tLoss[i];
+  if (!a || !b) return null;
+  return kind === 'po' ? sim.tWinPo[i] / a - sim.tLossPo[i] / b : sim.tWinBye[i] / a - sim.tLossBye[i] / b;
+}
+
+// ---------- money ----------
+const NFL_TEAM_RE = /\b(cardinals|falcons|ravens|bills|panthers|bears|bengals|browns|cowboys|broncos|lions|packers|texans|colts|jaguars|jags|chiefs|raiders|chargers|rams|dolphins|vikings|patriots|pats|saints|giants|jets|eagles|steelers|49ers|niners|seahawks|buccaneers|bucs|titans|commanders)\b/i;
+// $100 if the name has "$100" or an NFL team in it (e.g. "Chicago Bears"), otherwise $50.
+function guessBuyIn(name) {
+  const s = String(name || '');
+  if (/\$\s*100(?!\d)/.test(s) || NFL_TEAM_RE.test(s)) return 100;
+  return 50;
+}
+// $100 leagues pay 700/400/100, $50 leagues pay 300/200/100 (other amounts scale from the nearer one).
+function defaultPayouts(buyIn) {
+  if (!(buyIn > 0)) return [0, 0, 0];
+  if (buyIn === 100) return [700, 400, 100];
+  if (buyIn === 50) return [300, 200, 100];
+  const [base, tbl] = buyIn > 50 ? [100, [700, 400, 100]] : [50, [300, 200, 100]];
+  return tbl.map(x => Math.round(x * buyIn / base));
+}
+// Expected profit = P(1st)×1st + P(2nd)×2nd + P(3rd)×3rd − buy-in.
+function finExpected(chances, pay, buyIn) { return chances[0] * pay[0] + chances[1] * pay[1] + chances[2] * pay[2] - buyIn; }
+</script>
 <script>
 // ---------- Tabs: move existing sections into their tab panels ----------
 (function () {
@@ -4784,6 +5155,7 @@ function renderActiveTab() {
   } else if (tab === 'gameday') {
     renderExposure();
     renderLiveBoard();
+    renderGameDayRace();
     renderMostImportantPlayers();
     renderOpponentOnlyExposure();
     renderSafeStartersSidebar();
@@ -4823,7 +5195,18 @@ function refreshLeague(lid) {
 function renderLineupsBoard() {
   const selected = allLeagues.filter(l => selectedLeagueIds.has(l.league_id));
   renderBoardFilter(selected);
+  // Place / clinch / odds filters (shared with the Playoff race view) once the simulation is in.
+  const lf = document.getElementById('lgFilters');
+  const haveRace = selected.some(l => leagueState[l.league_id] && leagueState[l.league_id].race);
+  if (lf) {
+    lf.style.display = currentUser && (haveRace || raceFiltersOn()) ? '' : 'none';
+    lf.innerHTML = `<div class="race-filters">${raceFiltersHtml()}</div>${raceFiltersOn() ? '<button type="button" class="lg-filters-clear" id="lgFiltersClear">Clear filters</button>' : ''}`;
+  }
   const visible = selected.filter(l => {
+    if (raceFiltersOn()) {
+      const r = leagueState[l.league_id] && leagueState[l.league_id].race;
+      if (!r || !raceFilterRow({ lg: l, r })) return false;
+    }
     if (boardFilter === 'all') return true;
     const needs = leagueNeedsFix(l.league_id);
     return boardFilter === 'action' ? needs : !needs;
@@ -4832,6 +5215,7 @@ function renderLineupsBoard() {
   if (!visible.length) {
     emptyState.style.display = 'block';
     emptyState.textContent = !selected.length ? 'All your leagues are turned off. Tap the Leagues button to turn some back on.'
+      : raceFiltersOn() ? 'No leagues match these filters.'
       : boardFilter === 'action' ? '✓ Nothing needs action in your selected leagues.'
       : 'No leagues match this filter.';
   } else {
@@ -6425,16 +6809,17 @@ function computeExposure() {
 function renderExposure() {
   const list = document.getElementById('xpList');
   if (!list || !currentUser) return;
-  const all = computeExposure();
+  const all = computeExposure(), owned = ownedAnywhere();
   const sideOf = s => all.filter(e => e[s].length).sort((a, b) => b[s].length - a[s].length || a.name.localeCompare(b.name));
-  const forL = sideOf('for'), agL = sideOf('against');
+  const forL = sideOf('for'), agAll = sideOf('against'), agL = agAll.filter(e => !owned.has(e.id));
+  const ownedSkipped = agAll.length - agL.length;
   document.getElementById('xpForN').textContent = forL.length;
   document.getElementById('xpAgN').textContent = agL.length;
   document.querySelectorAll('#xpWrap [data-xp]').forEach(b => { const on = b.dataset.xp === xpSide; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
   const rows = xpSide === 'for' ? forL : agL, other = xpSide === 'for' ? 'against' : 'for';
   document.getElementById('xpSub').textContent = xpSide === 'for'
     ? 'Players you start. Tap one to see the leagues.'
-    : 'Players starting against you. Tap one to see the leagues.';
+    : `Players starting against you that you don't own in any league.${ownedSkipped ? ` ${ownedSkipped} you also own ${ownedSkipped === 1 ? 'is' : 'are'} left out.` : ''} Tap one to see the leagues.`;
   if (!rows.length) {
     list.innerHTML = `<div class="xp-empty">${xpSide === 'for' ? 'No starters in the games you have counted.' : 'No opponent starters in the games you have counted.'}</div>`;
     return;
@@ -6474,12 +6859,14 @@ document.getElementById('xpList').addEventListener('toggle', e => {
 }, true);
 function renderRootingViews() {
   rootingQueued = false;
+  if (typeof psInvalidate === 'function') psInvalidate();
   renderExposure();
   renderMostImportantPlayers();
   renderOpponentOnlyExposure();
   renderSafeStartersSidebar();
   renderOverlapSidebar();
   renderRootScope();
+  renderGameDayRace();
 }
 document.getElementById('rootScope').addEventListener('click', e => {
   if (e.target.id !== 'rootScopeAll') return;
@@ -6947,14 +7334,20 @@ function computeOverlapPairs() {
     .sort((a, b) => b.leagues.length - a.leagues.length);
 }
 
+// Every player on your rosters in any league (turned on or not).
+function ownedAnywhere() {
+  const ids = new Set();
+  allLeagues.forEach(lg => { const st = leagueState[lg.league_id]; ((st && st.players) || []).forEach(p => { if (p && p.id) ids.add(String(p.id)); }); });
+  return ids;
+}
 function computeOpponentExposure() {
-  const byPlayer = {};
+  const byPlayer = {}, owned = ownedAnywhere();
   allLeagues.forEach(lg => {
     if (!rootingHas(lg.league_id)) return;
     const state = leagueState[lg.league_id];
     if (!state || !state.opponent || !Array.isArray(state.opponent.players)) return;
     state.opponent.players.forEach(p => {
-      if (!p || !p.id || isForcedOut(p.name)) return;
+      if (!p || !p.id || isForcedOut(p.name) || owned.has(String(p.id))) return;
       if (!byPlayer[p.id]) byPlayer[p.id] = {
         id: p.id, name: p.name, pos: p.pos, team: p.team, count: 0, leagues: [], opponents: []
       };
@@ -6993,11 +7386,14 @@ function computeGameRootingGuide() {
       game.players[p.id] = {
         id: p.id,
         name: p.name,
+        pos: p.pos || '',
         team: p.team,
+        points: 0,
         forCount: 0,
         againstCount: 0
       };
     }
+    game.players[p.id].points = Math.max(game.players[p.id].points, Number(p.points) || 0);
     if (side === 'for') game.players[p.id].forCount += 1;
     else game.players[p.id].againstCount += 1;
   }
@@ -7045,7 +7441,7 @@ function searchPlayerAcrossSelectedLeagues(query) {
   const opponentBench = [];
 
   allLeagues.forEach(lg => {
-    if (!selectedLeagueIds.has(lg.league_id)) return;
+    if (!rootingHas(lg.league_id)) return;
     const state = leagueState[lg.league_id];
     if (!state) return;
 
@@ -7141,37 +7537,38 @@ function renderPlayerSearch() {
     resultGroup('⚫ Opponent bench', opponentBench, 'opp', true, 'BENCH');
 }
 
+// Compact rooting guide: one short row per NFL game. Good/Bad = whether the points scored so far
+// by the players you root for beat the ones you root against (each counted once per league).
+const grOpen = new Set();
 function renderGameRootingGuide() {
   const wrap = document.getElementById('gameRootingList');
   if (!wrap) return;
   const games = computeGameRootingGuide();
-
   if (!games.length) {
     wrap.innerHTML = `<div class="no-changes">No net rooting edges for the selected games.</div>`;
     return;
   }
-
+  const chip = (p, side) => `<span class="gr-chip ${side}">${escapeHtml(p.name.split(' ').slice(-1)[0])}${Math.abs(p.net) > 1 ? ` ×${Math.abs(p.net)}` : ''}</span>`;
   wrap.innerHTML = games.map(g => {
-    const playersHtml = g.netPlayers.map(p => {
-      const rootAgainst = p.net > 0;
-      const labelClass = rootAgainst ? 'root-against-label' : 'root-for-label';
-      const label = rootAgainst ? 'AGAINST' : 'FOR';
-      const netCount = Math.abs(p.net);
-      return `
-        <div class="game-root-line">
-          <div class="who"><span class="${labelClass}">${label}</span>${escapeHtml(p.name)} <span style="color:var(--text-dim)">· ${escapeHtml(p.team)}</span></div>
-          <div class="count">×${netCount}</div>
-        </div>`;
-    }).join('');
-
-    return `
-      <div class="game-root-card">
-        <div class="game-root-title">${escapeHtml(g.teamA)} vs ${escapeHtml(g.teamB)}</div>
-        <div style="font-size:11px;color:var(--text-dim);margin:-2px 0 7px;">${escapeHtml(g.kickoffLabel)}</div>
-        ${playersHtml}
-      </div>`;
+    const meta = currentWeekGames.find(x => x.key === g.key) || {};
+    const started = meta.state === 'in' || meta.state === 'post' || meta.completed;
+    const score = started ? `${escapeHtml(meta.away)} ${meta.awayScore}–${meta.homeScore} ${escapeHtml(meta.home)}` : `${escapeHtml(g.teamA)} @ ${escapeHtml(g.teamB)}`;
+    const clock = started ? (meta.completed || meta.state === 'post' ? 'Final' : meta.detail || 'Live') : g.kickoffLabel;
+    const forP = g.netPlayers.filter(p => p.net < 0), agP = g.netPlayers.filter(p => p.net > 0);
+    const edge = g.netPlayers.reduce((a, p) => a - p.net * (p.points || 0), 0);
+    const verdict = !started ? '<span class="gr-v pre">—</span>' : edge > 0.5 ? '<span class="gr-v good">Good</span>' : edge < -0.5 ? '<span class="gr-v bad">Bad</span>' : '<span class="gr-v even">Even</span>';
+    const more = Math.max(0, forP.length - 3) + Math.max(0, agP.length - 3);
+    const line = p => `<div class="game-root-line"><div class="who"><span class="${p.net > 0 ? 'root-against-label' : 'root-for-label'}">${p.net > 0 ? 'AGAINST' : 'FOR'}</span>${escapeHtml(p.name)} <span style="color:var(--text-dim)">· ${escapeHtml(p.pos || '')} ${escapeHtml(p.team)}${p.points ? ` · ${p.points.toFixed(1)} pts` : ''}</span></div><div class="count">×${Math.abs(p.net)}</div></div>`;
+    return `<details class="gr-row" data-gr-key="${escapeHtml(g.key)}"${grOpen.has(g.key) ? ' open' : ''}><summary>
+        <span class="gr-top"><span class="gr-game">${score}</span><span class="gr-clock">${escapeHtml(clock)}</span>${verdict}</span>
+        <span class="gr-chips">${forP.slice(0, 3).map(p => chip(p, 'for')).join('')}${agP.slice(0, 3).map(p => chip(p, 'against')).join('')}${more ? `<span class="gr-more">+${more} more</span>` : ''}</span>
+      </summary><div class="gr-body">${g.netPlayers.map(line).join('')}</div></details>`;
   }).join('');
 }
+document.addEventListener('toggle', e => {
+  const d = e.target; if (!d.matches || !d.matches('[data-gr-key]')) return;
+  if (d.open) grOpen.add(d.dataset.grKey); else grOpen.delete(d.dataset.grKey);
+}, true);
 
 function renderRootAgainstSidebar() {
   const wrap = document.getElementById('rootAgainstList');
@@ -7240,7 +7637,7 @@ function renderLeagueBlock(league, replaceEl) {
     if (needs) row.classList.add('needs');
     const opp = state.opponent;
     const rc = state.race;
-    const score = (rc ? `<b class="lg-place">${ordinal(rc.place)}</b> · ${rc.cert.clinched ? 'clinched' : rc.cert.out ? 'out' : pctTxt(rc.po) + ' playoffs'} · ` : '')
+    const score = (rc ? `<b class="lg-place">${ordinal(rc.place)}</b> · ${rc.cert.clinched ? 'clinched' : rc.cert.out ? 'out' : rc.cert.winIn ? 'win = in' : pctTxt(rc.po) + ' playoffs'}${rc.bye != null && !rc.cert.out ? ` · ${rc.byeCert && rc.byeCert.clinched ? 'bye ✓' : pctTxt(rc.bye) + ' bye'}` : ''} · ` : '')
       + (opp ? `vs ${escapeHtml(opp.teamName)} · ${(+state.myPoints || 0).toFixed(1)}–${(+opp.totalPoints || 0).toFixed(1)}` : 'No matchup this week');
     const pill = needs ? `<span class="lg-pill fix">${reasons.length} to fix</span>`
       : state.doneFlag && reasons.length ? '<span class="lg-pill done">Done</span>' : '<span class="lg-pill ok">✓ Set</span>';
@@ -7354,7 +7751,11 @@ function renderLeagueDetail() {
     <div class="lgd-meta">${recordText(st)}${opp ? ` · vs ${escapeHtml(opp.teamName)}` : ''}</div>
     ${st.race ? (() => { const r = st.race; return `<div class="lgd-race"><div><span>Place</span><b>${ordinal(r.place)}<small>/${r.n}</small></b></div><div><span>Playoffs</span><b>${r.cert.clinched ? '✓' : pctTxt(r.po)}</b></div>${r.bye != null ? `<div><span>Bye</span><b>${r.byeCert && r.byeCert.clinched ? '✓' : pctTxt(r.bye)}</b></div>` : ''}<div><span>Title</span><b>${pctTxt(r.p1)}</b></div></div>
       ${raceTags(r).length ? `<div class="lgd-tags">${raceTags(r).map(([c, t]) => `<span class="rt ${c}">${escapeHtml(t)}</span>`).join('')}</div>` : ''}
-      ${r.poWin != null && !r.cert.clinched && !r.cert.out ? `<div class="lgd-swing">This week: win → <b class="pos">${pctTxt(r.poWin)}</b> playoffs, loss → <b class="neg">${pctTxt(r.poLoss)}</b></div>` : ''}`; })() : ''}
+      ${r.poWin != null && !r.cert.clinched && !r.cert.out ? `<div class="lgd-swing">This week: win → <b class="pos">${pctTxt(r.poWin)}</b> playoffs, loss → <b class="neg">${pctTxt(r.poLoss)}</b></div>` : ''}
+      ${r.byeWin != null && r.byeCert && !r.byeCert.clinched && !r.byeCert.out ? `<div class="lgd-swing">Bye: win → <b class="pos">${pctTxt(r.byeWin)}</b>, loss → <b class="neg">${pctTxt(r.byeLoss)}</b></div>` : ''}
+      ${r.injured && r.injured.length ? `<div class="lgd-swing">🩼 Odds ${escapeHtml(injuredNote(r))} (${r.injured.map(i => `${escapeHtml(i.team)} −${i.cut.toFixed(1)}/wk`).join(', ')})</div>` : ''}
+      ${(r.scen && r.scen.status === 'open' && r.scen.outcomes.length) || (r.byeScen && r.byeScen.status === 'open' && r.byeScen.outcomes.length) ? `<div class="lgd-scen"><div class="lgd-scen-h">Week ${r.week} clinch scenarios</div>${scenLinesHtml(r)}</div>` : ''}
+      ${r.path ? `<details class="lgd-path"><summary>🛋️ Path to a bye · ${pctTxt(r.bye)}</summary>${pathHtml(r)}</details>` : ''}`; })() : ''}
     ${(() => { const f = finFor(lg); return f.buyIn > 0 || f.expected != null && f.P1 ? `<div class="lgd-money">💰 ${f.buyIn > 0 ? `${money(f.buyIn)} buy-in` : 'Free'}${f.buyIn > 0 && !f.paid ? ' · <b class="neg">unpaid</b>' : ''}${f.expected != null ? ` · ${f.result ? 'profit' : 'expected'} <b class="${f.expected > 0.5 ? 'pos' : f.expected < -0.5 ? 'neg' : ''}">${signedMoney(f.expected)}</b>` : ''}</div>` : ''; })()}
     ${opp ? `<div class="lgd-score"><div><span>You</span><b>${(+st.myPoints || 0).toFixed(1)}</b></div><i>–</i><div><span>${escapeHtml(opp.teamName)}</span><b>${(+opp.totalPoints || 0).toFixed(1)}</b></div></div>` : ''}
     ${fixBox}
@@ -7390,19 +7791,6 @@ const finOpen = new Set();
 function finSave() { try { localStorage.setItem(FIN_KEY, JSON.stringify(finData)); } catch (_) {} }
 function money(n) { n = Math.round(Number(n) || 0); return (n < 0 ? '−$' : '$') + Math.abs(n).toLocaleString(); }
 function signedMoney(n) { return (Math.round(n) > 0 ? '+' : '') + money(n); }
-const NFL_TEAM_RE = /\b(cardinals|falcons|ravens|bills|panthers|bears|bengals|browns|cowboys|broncos|lions|packers|texans|colts|jaguars|jags|chiefs|raiders|chargers|rams|dolphins|vikings|patriots|pats|saints|giants|jets|eagles|steelers|49ers|niners|seahawks|buccaneers|bucs|titans|commanders)\b/i;
-function guessBuyIn(name) {
-  const s = String(name || '');
-  if (/\$\s*100(?!\d)/.test(s) || NFL_TEAM_RE.test(s)) return 100;
-  return 50;
-}
-function defaultPayouts(buyIn) {
-  if (!(buyIn > 0)) return [0, 0, 0];
-  if (buyIn === 100) return [700, 400, 100];
-  if (buyIn === 50) return [300, 200, 100];
-  const [base, tbl] = buyIn > 50 ? [100, [700, 400, 100]] : [50, [300, 200, 100]];
-  return tbl.map(x => Math.round(x * buyIn / base));
-}
 const FIN_RESULTS = [['', 'Still playing'], ['1', '1st'], ['2', '2nd'], ['3', '3rd'], ['none', 'No money']];
 function finFor(lg) {
   const lid = lg.league_id, st = leagueState[lid] || {}, saved = finData[lid] || {};
@@ -7412,7 +7800,7 @@ function finFor(lg) {
   const race = st.race || null, result = saved.result || '';
   let expected = null, chances = null;
   if (result) expected = (result === '1' ? P1 : result === '2' ? P2 : result === '3' ? P3 : 0) - buyIn;
-  else if (race) { chances = [race.p1, race.p2, race.p3]; expected = race.p1 * P1 + race.p2 * P2 + race.p3 * P3 - buyIn; }
+  else if (race) { chances = [race.p1, race.p2, race.p3]; expected = finExpected(chances, [P1, P2, P3], buyIn); }
   return { lid, lg, buyIn, P1, P2, P3, paid: !!saved.paid, result, race, chances, expected,
     guessed: saved.buyIn == null, edited: ['buyIn', 'p1', 'p2', 'p3'].some(k => saved[k] != null) };
 }
@@ -7444,7 +7832,7 @@ function finHistory(rows) {
       const h = leagueState[r.lid].raceHist.pts;
       if (k >= r.race.done) { tot += r.expected ?? 0; return; }   // "now" uses today's odds (or the result you set)
       const [a, b, c] = h[k];
-      tot += a * r.P1 + b * r.P2 + c * r.P3 - r.buyIn;
+      tot += finExpected([a, b, c], [r.P1, r.P2, r.P3], r.buyIn);
     });
     out.push({ k, tot });
   }
@@ -7494,12 +7882,19 @@ function renderFinances() {
   const grossExp = counted.reduce((a, r) => a + r.expected + r.buyIn, 0);
   const owed = paid.filter(r => !r.paid);
   const won = rows.filter(r => r.result && r.result !== 'none');
+  const titles = rows.reduce((a, r) => a + (r.result ? (r.result === '1' ? 1 : 0) : r.chances ? r.chances[0] : 0), 0);
+  const best = counted.filter(r => !r.result).sort((a, b) => b.expected - a.expected)[0];
+  const countedSpent = counted.reduce((a, r) => a + r.buyIn, 0);
+  const roi = countedSpent > 0 ? net / countedSpent : null;
   sum.innerHTML = `
-    <div class="fin-net ${net >= 0 ? 'pos' : 'neg'}"><span>Expected profit</span><b>${signedMoney(net)}</b>
+    <div class="fin-net ${net >= 0 ? 'pos' : 'neg'}"><span>Expected profit</span><b>${signedMoney(net)}${roi != null ? ` <small class="fin-roi">${roi >= 0 ? '+' : '−'}${Math.abs(Math.round(roi * 100))}% return</small>` : ''}</b>
       <small>${pending.length ? `${pending.length} league${pending.length === 1 ? '' : 's'} still simulating · ` : ''}${RACE_SIMS.toLocaleString()} simulated seasons per league</small></div>
     <div class="fin-stats">
       <div><span>Buy-ins</span><b>${money(spent)}</b><small>${paid.length} paid league${paid.length === 1 ? '' : 's'}</small></div>
       <div><span>Expected winnings</span><b class="pos">${money(grossExp)}</b><small>before buy-ins</small></div>
+      <div><span>Expected return</span><b class="${roi == null ? '' : roi >= 0 ? 'pos' : 'neg'}">${roi == null ? '—' : (roi >= 0 ? '+' : '−') + Math.abs(Math.round(roi * 100)) + '%'}</b><small>profit ÷ buy-ins</small></div>
+      <div><span>Expected titles</span><b>${titles.toFixed(1)}</b><small>chance of 1st, added up</small></div>
+      <div><span>Best league</span><b class="fin-best">${best ? escapeHtml(best.lg.name) : '—'}</b><small>${best ? signedMoney(best.expected) + ' expected' : 'still simulating'}</small></div>
       <div><span>Finished in the money</span><b>${won.length}</b><small>${won.length ? money(won.reduce((a, r) => a + r.expected + r.buyIn, 0)) + ' won' : 'none set yet'}</small></div>
       <div><span>Still owe</span><b class="${owed.length ? 'neg' : ''}">${money(owed.reduce((a, r) => a + r.buyIn, 0))}</b><small>${owed.length ? `${owed.length} unpaid` : 'all paid ✓'}</small></div>
     </div>
@@ -7777,8 +8172,9 @@ function psCollect() {
     const e = byId[p.id] = byId[p.id] || { id: String(p.id), name: p.name, pos: p.pos || '', team: p.team || '', start: [], bench: [], vs: [], oppBench: [] };
     e[kind].push({ lg, opp, pts: Number(p.points) || 0, planned: kind === 'start' ? !p.wasStarting : kind === 'bench' ? !!p.wasStarting : false });
   };
+  const scope = rootingIds();     // leagues you have on, narrowed by Game Day's Close/Behind/Ahead filter
   allLeagues.forEach(lg => {
-    if (!selectedLeagueIds.has(lg.league_id)) return;
+    if (!scope.has(lg.league_id)) return;
     const st = leagueState[lg.league_id];
     if (!st || !Array.isArray(st.players)) return;
     st.players.forEach(p => add(p, lg, p.starting ? 'start' : 'bench'));
@@ -7828,21 +8224,24 @@ function renderPlayerSheet() {
   }
   const all = psPlayers();
   const q = normalizeFantasyName(psInput.value);
+  const scopeN = [...rootingIds()].filter(id => leagueState[id]).length;
+  const scopeLbl = liveFilter.mode !== 'all' && liveVisibleIds ? { close: '🔥 Close', behind: 'Behind', ahead: 'Ahead' }[liveFilter.mode] + ' matchups only' : 'leagues you have on';
+  const scopeHtml = `<div class="ps-scope">Searching ${scopeN} league${scopeN === 1 ? '' : 's'} <small>(${scopeLbl})</small></div>`;
   const pick = list => `<div class="ps-picks">${list.map(e => `<button type="button" class="ps-pick${psPicked === e.id ? ' on' : ''}" data-ps-id="${e.id}" data-ps-name="${escapeHtml(e.name)}">${escapeHtml(e.name)} <span class="ps-meta">${e.start.length ? '🟢' + e.start.length : ''}${e.vs.length ? ' 🔴' + e.vs.length : ''}</span></button>`).join('')}</div>`;
   if (!q) {
-    if (psPicked) { const e = all.find(x => x.id === psPicked); if (e) { psBody.innerHTML = psCard(e); return; } }
+    if (psPicked) { const e = all.find(x => x.id === psPicked); if (e) { psBody.innerHTML = scopeHtml + psCard(e); return; } }
     const top = [...all].sort((a, b) => (b.start.length + b.vs.length) - (a.start.length + a.vs.length) || b.total - a.total).slice(0, 16);
-    psBody.innerHTML = `<div class="ps-hint">Type a name, or tap one of the players who matter most to your week:</div>${pick(top)}`;
+    psBody.innerHTML = `${scopeHtml}<div class="ps-hint">Type a name, or tap one of the players who matter most to your week:</div>${pick(top)}`;
     return;
   }
   const rank = e => e.norm === q ? 0 : e.norm.startsWith(q) ? 1 : 2;
   const matches = all.filter(e => e.norm.includes(q)).sort((a, b) => rank(a) - rank(b) || b.total - a.total || a.name.localeCompare(b.name));
   if (!matches.length) {
-    psBody.innerHTML = `<div class="ps-empty">“${escapeHtml(psInput.value.trim())}” isn't on your roster or this week's opponents' rosters in your selected leagues.</div>`;
+    psBody.innerHTML = `${scopeHtml}<div class="ps-empty">“${escapeHtml(psInput.value.trim())}” isn't on your roster or this week's opponents' rosters in these leagues.</div>`;
     return;
   }
   const chosen = matches.find(e => e.id === psPicked) || matches[0];
-  psBody.innerHTML = (matches.length > 1 ? pick(matches.slice(0, 10)) : '') + psCard(chosen);
+  psBody.innerHTML = scopeHtml + (matches.length > 1 ? pick(matches.slice(0, 10)) : '') + psCard(chosen);
 }
 function openPlayerSheet(prefill) {
   if (!psIsOpen()) {
@@ -7892,172 +8291,19 @@ renderBoard = function () { _renderBoardBeforeSearch.apply(this, arguments); psI
 </script>
 
 <script>
-// ================= PLAYOFF RACE: season simulator (pure, no DOM) =================
-// Plays the rest of each league's regular season thousands of times, then the bracket.
-//  • each team scores Normal(mean, sd) a week; mean = its points per week blended toward the
-//    league average (worth BLEND_WEEKS weeks), minus 55% of any season-ending injured player's
-//    points per week; sd = the league's week-to-week spread
-//  • real remaining schedule from Sleeper; the median game (top half of scores wins) when the
-//    league uses it; standings = wins, then points for (Sleeper's order)
-//  • bracket: top seeds get byes, highest seed plays lowest each round, plus a 3rd-place game
-const RACE_SIMS = 3000, HIST_SIMS = 400, BLEND_WEEKS = 3, INJURY_CUT = 0.55;
-
-function raceRng(seed) {                       // mulberry32: fast, seedable, stable results
-  let a = seed >>> 0;
-  return () => {
-    a = (a + 0x6D2B79F5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-function raceNormal(rng) {                     // Box–Muller, two draws per pair of uniforms
-  let spare = null;
-  return () => {
-    if (spare !== null) { const s = spare; spare = null; return s; }
-    let u = 0; while (u === 0) u = rng();
-    const r = Math.sqrt(-2 * Math.log(u)), t = 2 * Math.PI * rng();
-    spare = r * Math.sin(t);
-    return r * Math.cos(t);
-  };
-}
-function raceSeed(str) { let h = 2166136261; for (const c of String(str)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
-
-// Clinched = fewer than `slots` rivals can still reach my win total (ties count against me).
-function raceClinched(w, me, slots, left) {
-  let c = 0;
-  for (let i = 0; i < w.length; i++) if (i !== me && w[i] + left >= w[me]) c++;
-  return c < slots;
-}
-function raceRandomPairs(n, rng) {
-  const a = Array.from({ length: n }, (_, i) => i);
-  for (let i = n - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-  const out = []; for (let i = 0; i + 1 < n; i += 2) out.push([a[i], a[i + 1]]);
-  return out;
-}
-// seeds: team indexes in seed order. Returns [1st, 2nd, 3rd] team indexes (3rd may be -1).
-function racePlayBracket(seeds, byes, mean, sd, z) {
-  const seedOf = new Map(seeds.map((t, i) => [t, i]));
-  const bySeed = (a, b) => seedOf.get(a) - seedOf.get(b);
-  const game = (a, b) => {
-    const sa = mean[a] + sd * z(), sb = mean[b] + sd * z();
-    return sa >= sb ? [a, b] : [b, a];
-  };
-  let alive = seeds.slice();
-  if (byes > 0 && alive.length > byes) {
-    const top = alive.slice(0, byes), rest = alive.slice(byes), win = [];
-    for (let i = 0; i < rest.length / 2; i++) win.push(game(rest[i], rest[rest.length - 1 - i])[0]);
-    alive = top.concat(win).sort(bySeed);
-  }
-  while (alive.length > 4) {
-    const win = [];
-    for (let i = 0; i < alive.length / 2; i++) win.push(game(alive[i], alive[alive.length - 1 - i])[0]);
-    alive = win.sort(bySeed);
-  }
-  if (alive.length === 4) {
-    const [w1, l1] = game(alive[0], alive[3]), [w2, l2] = game(alive[1], alive[2]);
-    const [c, r] = game(w1, w2), [t] = game(l1, l2);
-    return [c, r, t];
-  }
-  if (alive.length >= 2) { const [c, r] = game(alive[0], alive[1]); return [c, r, alive[2] ?? -1]; }
-  return [alive[0] ?? -1, -1, -1];
-}
-
-// input: { n, W[], PF[], mean[], sd, schedule: (array of [i,j] pairs | null)[], median, P, byes, me, sims, seed }
-function raceSimulate(inp) {
-  const { n, mean, sd, schedule, median, P, byes, me } = inp;
-  const sims = inp.sims || RACE_SIMS;
-  const rng = raceRng(inp.seed || 1), z = raceNormal(rng);
-  const gpw = median ? 2 : 1, weeks = schedule.length, half = Math.floor(n / 2);
-  const w = new Float64Array(n), pf = new Float64Array(n), sc = new Float64Array(n);
-  const order = Array.from({ length: n }, (_, i) => i), byScore = order.slice();
-  const out = { sims, po: 0, bye: 0, p1: 0, p2: 0, p3: 0,
-    win: { n: 0, po: 0, bye: 0 }, loss: { n: 0, po: 0, bye: 0 },
-    clinchNext: 0, byeClinchNext: 0, finalW: {} };
-  for (let s = 0; s < sims; s++) {
-    for (let i = 0; i < n; i++) { w[i] = inp.W[i]; pf[i] = inp.PF[i]; }
-    let first = null;
-    for (let k = 0; k < weeks; k++) {
-      for (let i = 0; i < n; i++) { const x = mean[i] + sd * z(); sc[i] = x > 0 ? x : 0; pf[i] += sc[i]; }
-      const pairs = schedule[k] || raceRandomPairs(n, rng);
-      for (let p = 0; p < pairs.length; p++) {
-        const a = pairs[p][0], b = pairs[p][1];
-        if (sc[a] > sc[b]) w[a]++; else if (sc[b] > sc[a]) w[b]++; else { w[a] += 0.5; w[b] += 0.5; }
-        if (k === 0 && (a === me || b === me)) first = a === me ? sc[a] > sc[b] : sc[b] > sc[a];
-      }
-      if (median) {
-        byScore.sort((x, y) => sc[y] - sc[x]);
-        for (let r = 0; r < half; r++) w[byScore[r]]++;
-      }
-      if (k === 0) {
-        const left = (weeks - 1) * gpw;
-        if (raceClinched(w, me, P, left)) out.clinchNext++;
-        if (byes && raceClinched(w, me, byes, left)) out.byeClinchNext++;
-      }
-    }
-    order.sort((a, b) => (w[b] - w[a]) || (pf[b] - pf[a]));
-    const rank = order.indexOf(me) + 1;
-    const inPO = rank <= P, gotBye = byes > 0 && rank <= byes;
-    if (inPO) out.po++;
-    if (gotBye) out.bye++;
-    if (inPO) {
-      const [c, r, t] = racePlayBracket(order.slice(0, P), byes, mean, sd, z);
-      if (c === me) out.p1++; else if (r === me) out.p2++; else if (t === me) out.p3++;
-    }
-    const key = w[me];
-    const fw = out.finalW[key] || (out.finalW[key] = [0, 0]);
-    fw[0]++; if (gotBye) fw[1]++;
-    if (first !== null) {
-      const br = first ? out.win : out.loss;
-      br.n++; if (inPO) br.po++; if (gotBye) br.bye++;
-    }
-  }
-  return out;
-}
-
-// Deterministic checks on the current standings (no simulation).
-//   W[]: wins (ties = ½), left: games each team has left (×2 with a median game), opp: my opponent this week
-function raceCertainties(W, me, slots, left, opp) {
-  if (!slots) return null;
-  const rivals = W.map((w, i) => i).filter(i => i !== me);
-  const clinched = rivals.filter(i => W[i] + left >= W[me]).length < slots;
-  // Win this week (the matchup, not the median game), lose out after; every rival wins out,
-  // except this week's opponent, who just lost to me.
-  const winIn = !clinched && left > 0 && opp != null && opp >= 0
-    && rivals.filter(i => W[i] + left - (i === opp ? 1 : 0) >= W[me] + 1).length < slots;
-  const out = rivals.filter(i => W[i] > W[me] + left).length >= slots;
-  return { clinched, winIn, out };
-}
-// Magic number: my wins plus the first team out's losses still needed (ties count against me).
-function raceMagic(order, W, me, slots, left) {
-  if (!slots) return null;
-  const rank = order.indexOf(me);
-  if (rank >= slots) return null;                         // not holding a spot right now
-  const chaser = order[slots];
-  if (chaser == null) return 0;
-  return Math.max(0, Math.ceil(W[chaser] + left - W[me] + 1));
-}
-// Final win totals that give ~50% / ~80% / a guaranteed bye.
-function raceByeTargets(finalW, W, me, byes, left) {
-  if (!byes) return null;
-  const keys = Object.keys(finalW).map(Number).sort((a, b) => a - b);
-  const pick = q => { for (const t of keys) { const [c, b] = finalW[t]; if (c >= 20 && b / c >= q) return t; } return null; };
-  let sure = null;
-  for (let t = Math.ceil(W[me]); t <= W[me] + left; t++) {
-    if (W.filter((w, i) => i !== me && w + left >= t).length < byes) { sure = t; break; }
-  }
-  return { t50: pick(0.5), t80: pick(0.8), sure };
-}
-
-
 // ================= PLAYOFF RACE: Sleeper data → simulator =================
-// Simulations run in a background worker so the phone never freezes; if workers aren't
-// available they run on the page, one league at a time.
+// The math lives in the fhqPure script above. Simulations run in a background worker so the
+// phone never freezes; if workers aren't available they run on the page, one league at a time.
 const SEASON_OUT_KEY = 'fantasy-hq-season-out-v1';
 let seasonOutManual = [];
 try { const v = JSON.parse(localStorage.getItem(SEASON_OUT_KEY) || '[]'); if (Array.isArray(v)) seasonOutManual = v.filter(x => typeof x === 'string'); } catch (_) {}
-const SEASON_ENDING_RE = /\bACL\b|achilles|ruptur|\btorn\b/i;
+let seasonOutNames = null;
+function seasonOutNameSet() { return seasonOutNames || (seasonOutNames = new Set([...SEASON_OUT_ALWAYS, ...seasonOutManual].map(normalizeFantasyName))); }
+// The schedule never changes, so each league's pairings are kept on the phone.
+const PAIRS_KEY = 'fantasy-hq-pairs-v1';
+let pairsCache = {};
+try { const v = JSON.parse(localStorage.getItem(PAIRS_KEY) || '{}'); if (v && typeof v === 'object') pairsCache = v; } catch (_) {}
+function pairsSave() { try { localStorage.setItem(PAIRS_KEY, JSON.stringify(pairsCache)); } catch (_) {} }
 
 function raceRules(lg) {
   const s = lg.settings || {};
@@ -8078,29 +8324,46 @@ function racePairs(ms) {
   return Object.values(by).filter(p => p.length === 2);
 }
 function storeWeek(st, w, ms) { if (Array.isArray(ms)) { st.mByWeek = st.mByWeek || {}; st.mByWeek[w] = ms; } }
+function leaguePairsCache(lg) {
+  const season = String(lg.season || '');
+  let c = pairsCache[lg.league_id];
+  if (!c || c.season !== season || !c.weeks) c = pairsCache[lg.league_id] = { season, weeks: {} };
+  return c;
+}
+function weekPairs(st, lg, w) {
+  if (st.mByWeek && st.mByWeek[w]) return racePairs(st.mByWeek[w]);
+  const c = pairsCache[lg.league_id];
+  return (c && c.weeks && c.weeks[w]) || [];
+}
 async function ensureRaceData(lg) {
   const st = leagueState[lg.league_id];
   if (!st || !st.allRosters) return;
-  const rules = raceRules(lg);
+  const rules = raceRules(lg), done = raceDoneWeeks(st, rules), cache = leaguePairsCache(lg);
   const need = [];
-  for (let w = 1; w <= rules.regEnd; w++) if (!(st.mByWeek && st.mByWeek[w])) need.push(w);
+  // Finished weeks (scores) and this week (starters) come live; later weeks only need the pairings.
+  for (let w = 1; w <= rules.regEnd; w++) {
+    if (st.mByWeek && st.mByWeek[w]) continue;
+    if (w > done + 1 && cache.weeks[w] && cache.weeks[w].length) continue;
+    need.push(w);
+  }
   await runPool(need, 4, async w => {
     const ms = await fetch(`${API}/league/${lg.league_id}/matchups/${w}`).then(r => r.ok ? r.json() : null).catch(() => null);
     storeWeek(st, w, ms);
   });
+  let changed = false;
+  for (let w = 1; w <= rules.regEnd; w++) {
+    if (cache.weeks[w] && cache.weeks[w].length) continue;
+    const p = st.mByWeek && st.mByWeek[w] ? racePairs(st.mByWeek[w]) : [];
+    if (p.length) { cache.weeks[w] = p; changed = true; }
+  }
+  if (changed) pairsSave();
 }
 
 function isSeasonEnding(pid) {
   const p = (playersMap || {})[pid];
   if (!p) return false;
-  if (SEASON_ENDING_RE.test(`${p.injury_notes || ''} ${p.injury_body_part || ''}`)) return true;
-  const k = normalizeFantasyName(p.full_name || `${p.first_name || ''} ${p.last_name || ''}`);
-  return seasonOutManual.some(n => normalizeFantasyName(n) === k);
-}
-function playerPPG(st, pid, upto) {
-  let tot = 0, n = 0;
-  for (let w = 1; w <= upto; w++) (st.mByWeek && st.mByWeek[w] || []).forEach(m => { const v = m.players_points && m.players_points[pid]; if (v) { tot += v; n++; } });
-  return n ? tot / n : 0;
+  if (seasonOutNameSet().has(normalizeFantasyName(p.full_name || `${p.first_name || ''} ${p.last_name || ''}`))) return true;
+  return seasonEndingAuto(p);
 }
 // Points-per-week model at the end of week `upto`.
 function raceModel(st, rids, upto, injuries) {
@@ -8109,22 +8372,16 @@ function raceModel(st, rids, upto, injuries) {
     const i = idx.get(m.roster_id), p = +m.points || 0;
     if (i != null && p > 0) scores[i].push(p);
   });
-  const all = scores.flat();
-  const avg = a => a.reduce((x, y) => x + y, 0) / a.length;
-  const lgAvg = all.length ? avg(all) : 110;
-  let ss = 0, cnt = 0;
-  scores.forEach(a => { if (a.length > 1) { const m = avg(a); a.forEach(x => { ss += (x - m) ** 2; cnt++; }); } });
-  const sd = Math.max(15, cnt > 3 ? Math.sqrt(ss / cnt) : 25);
-  const mean = scores.map(a => a.length ? (a.length * avg(a) + BLEND_WEEKS * lgAvg) / (a.length + BLEND_WEEKS) : lgAvg);
-  const injured = [];
-  if (injuries) (st.allRosters || []).forEach(r => (r.players || []).forEach(pid => {
-    if (!isSeasonEnding(pid)) return;
-    const cut = INJURY_CUT * playerPPG(st, pid, upto), i = idx.get(r.roster_id);
-    if (cut > 0 && i != null) { mean[i] -= cut; injured.push({ pid, i, cut }); }
-  }));
-  return { mean, sd, injured };
+  let cuts = null, injured = [];
+  if (injuries) {
+    injured = raceInjuryCuts(st.mByWeek || {}, rids, upto, isSeasonEnding);
+    cuts = rids.map(() => 0);
+    injured.forEach(x => { cuts[x.i] += x.cut; });
+  }
+  const m = raceModelFrom(scores, cuts);
+  return { mean: m.mean, sd: m.sd, injured };
 }
-// Standings at the end of week k, replayed from Sleeper's weekly scores.
+// Standings at the end of week k, replayed from Sleeper's weekly scores (a tie is no win).
 function raceReplay(st, rids, rules, k) {
   const idx = new Map(rids.map((r, i) => [r, i])), W = rids.map(() => 0), PF = rids.map(() => 0);
   const half = Math.floor(rids.length / 2);
@@ -8133,7 +8390,7 @@ function raceReplay(st, rids, rules, k) {
     ms.forEach(m => { const i = idx.get(m.roster_id); if (i != null) { pts[i] = +m.points || 0; PF[i] += pts[i]; } });
     racePairs(ms).forEach(([a, b]) => {
       const i = idx.get(a), j = idx.get(b); if (i == null || j == null) return;
-      if (pts[i] > pts[j]) W[i]++; else if (pts[j] > pts[i]) W[j]++; else { W[i] += 0.5; W[j] += 0.5; }
+      if (pts[i] > pts[j]) W[i]++; else if (pts[j] > pts[i]) W[j]++;
     });
     if (rules.median) Object.keys(pts).map(Number).sort((a, b) => pts[b] - pts[a]).slice(0, half).forEach(i => W[i]++);
   }
@@ -8145,13 +8402,13 @@ function raceInput(lg, upto, injuries, sims) {
   const done = upto == null ? raceDoneWeeks(st, rules) : upto;
   let W, PF;
   if (upto == null) {
-    W = st.allRosters.map(r => { const x = r.settings || {}; return (+x.wins || 0) + 0.5 * (+x.ties || 0); });
+    W = st.allRosters.map(r => +((r.settings || {}).wins) || 0);
     PF = st.allRosters.map(r => { const x = r.settings || {}; return (+x.fpts || 0) + (+x.fpts_decimal || 0) / 100; });
   } else ({ W, PF } = raceReplay(st, rids, rules, upto));
   const model = raceModel(st, rids, done, injuries);
   const schedule = [];
   for (let w = done + 1; w <= rules.regEnd; w++) {
-    const pairs = racePairs(st.mByWeek && st.mByWeek[w]).map(([a, b]) => [idx.get(a), idx.get(b)]).filter(p => p[0] != null && p[1] != null);
+    const pairs = weekPairs(st, lg, w).map(([a, b]) => [idx.get(a), idx.get(b)]).filter(p => p[0] != null && p[1] != null);
     schedule.push(pairs.length ? pairs : null);
   }
   const me = idx.get(st.myRosterId);
@@ -8165,8 +8422,7 @@ const racePending = new Map();
 function raceGetWorker() {
   if (raceWorker !== null) return raceWorker;
   try {
-    const src = `const RACE_SIMS=${RACE_SIMS};\n` + [raceRng, raceNormal, raceClinched, raceRandomPairs, racePlayBracket, raceSimulate].map(String).join('\n')
-      + `\nonmessage=e=>{postMessage({id:e.data.id,out:raceSimulate(e.data.inp)});};`;
+    const src = document.getElementById('fhqPure').textContent + `\nonmessage=e=>{postMessage({id:e.data.id,out:raceSimulate(e.data.inp)});};`;
     raceWorker = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })));
     raceWorker.onmessage = e => { const p = racePending.get(e.data.id); racePending.delete(e.data.id); if (p) p.res(e.data.out); };
     raceWorker.onerror = () => {
@@ -8184,33 +8440,51 @@ function raceSimAsync(inp) {
 }
 
 // ---------- one league ----------
+function raceTeamName(st, r) {
+  const u = st.userMap && st.userMap[r.owner_id];
+  return (u && ((u.metadata || {}).team_name || u.display_name)) || `Team ${r.roster_id}`;
+}
 async function raceRunLeague(lg) {
   const st = leagueState[lg.league_id];
   if (!st || !st.allRosters || st.noRoster || st.error || !st.allRosters.length) return null;
   const { rules, done, rids, inp, model } = raceInput(lg, null, true, RACE_SIMS);
   if (inp.me == null) return null;
   const sim = await raceSimAsync(inp);
-  const order = rids.map((_, i) => i).sort((a, b) => (inp.W[b] - inp.W[a]) || (inp.PF[b] - inp.PF[a]));
+  const me = inp.me, W = inp.W, PF = inp.PF;
+  const order = rids.map((_, i) => i).sort((a, b) => (W[b] - W[a]) || (PF[b] - PF[a]));
   const left = (rules.regEnd - done) * rules.gpw;
-  const first = inp.schedule[0] && inp.schedule[0].find(p => p[0] === inp.me || p[1] === inp.me);
-  const oppIdx = first ? (first[0] === inp.me ? first[1] : first[0]) : -1;
-  const oppRoster = oppIdx >= 0 ? st.allRosters[oppIdx] : null;
-  const myR = st.allRosters[inp.me].settings || {};
+  const thisWeek = inp.schedule[0] || null;
+  const first = thisWeek && thisWeek.find(p => p[0] === me || p[1] === me);
+  const oppIdx = first ? (first[0] === me ? first[1] : first[0]) : -1;
+  const names = st.allRosters.map(r => raceTeamName(st, r));
+  const myR = st.allRosters[me].settings || {};
   const f = x => x / sim.sims, br = (b, k) => b.n ? b[k] / b.n : null;
+  const scen = raceClinchScenarios(W, me, inp.P, left, rules.gpw, thisWeek);
+  const byeScen = rules.byes ? raceClinchScenarios(W, me, inp.byes, left, rules.gpw, thisWeek) : null;
+  const certOf = s => s ? { clinched: s.status === 'clinched', out: s.status === 'out', winIn: !!s.winIn, can: s.outcomes.some(o => o.kind !== 'no') } : null;
+  const mySched = inp.schedule.map((pairs, k) => {
+    const g = pairs && pairs.find(p => p[0] === me || p[1] === me);
+    return g ? { week: done + 1 + k, opp: g[0] === me ? g[1] : g[0] } : null;
+  }).filter(Boolean);
+  const byeCert = certOf(byeScen);
+  const idx = new Map(rids.map((r, i) => [r, i])), weekStarters = rids.map(() => []);
+  ((st.mByWeek || {})[done + 1] || []).forEach(m => { const i = idx.get(m.roster_id); if (i != null) weekStarters[i] = (m.starters || []).filter(x => x && x !== '0'); });
   return {
-    rules, done, left, weeksLeft: rules.regEnd - done, n: rids.length, place: order.indexOf(inp.me) + 1,
+    rules, done, week: done + 1, left, weeksLeft: rules.regEnd - done, n: rids.length, me, place: order.indexOf(me) + 1,
     record: { w: +myR.wins || 0, l: +myR.losses || 0, t: +myR.ties || 0 },
-    oppName: oppRoster ? managerName(oppRoster.owner_id) : '',
+    names, W, PF, L: st.allRosters.map(r => +((r.settings || {}).losses) || 0), T: st.allRosters.map(r => +((r.settings || {}).ties) || 0),
+    opp: oppIdx, oppName: oppIdx >= 0 ? names[oppIdx] : '',
     po: f(sim.po), bye: rules.byes ? f(sim.bye) : null, p1: f(sim.p1), p2: f(sim.p2), p3: f(sim.p3),
     poWin: br(sim.win, 'po'), poLoss: br(sim.loss, 'po'),
     byeWin: rules.byes ? br(sim.win, 'bye') : null, byeLoss: rules.byes ? br(sim.loss, 'bye') : null,
     couldClinch: f(sim.clinchNext), couldClinchBye: rules.byes ? f(sim.byeClinchNext) : null,
-    cert: raceCertainties(inp.W, inp.me, inp.P, left, oppIdx),
-    byeCert: raceCertainties(inp.W, inp.me, inp.byes, left, oppIdx),
-    magic: raceMagic(order, inp.W, inp.me, inp.P, left),
-    magicBye: raceMagic(order, inp.W, inp.me, inp.byes, left),
-    targets: raceByeTargets(sim.finalW, inp.W, inp.me, inp.byes, left), myW: inp.W[inp.me],
-    injured: model.injured.map(x => ({ name: playerLabel(x.pid).name, mine: x.i === inp.me, cut: x.cut })),
+    scen, byeScen, cert: certOf(scen), byeCert,
+    magic: raceMagic(W, me, inp.P, left), magicBye: rules.byes ? raceMagic(W, me, inp.byes, left) : null,
+    targets: raceByeTargets(sim.finalW, W, me, inp.byes, left), myW: W[me],
+    path: rules.byes && left > 0 && byeCert && !byeCert.clinched && !byeCert.out ? raceByePath(W, PF, me, inp.byes, left, mySched) : null,
+    byeSwing: rules.byes ? rids.map((_, i) => raceTeamSwing(sim, i, 'bye')) : null,
+    weekStarters,
+    injured: model.injured.map(x => ({ pid: x.pid, name: playerLabel(x.pid).name, team: names[x.i], mine: x.i === me, cut: x.cut })),
     sims: sim.sims
   };
 }
@@ -8244,55 +8518,119 @@ async function runRaceAll() {
 }
 function raceAfterRun() {
   const tab = activeTab();
-  if (tab === 'lineups') renderActiveTab();
+  if (tab === 'lineups' || tab === 'gameday') renderActiveTab();
   if (tab === 'finances') renderFinances();
   renderLeagueDetail();
 }
 
-// ================= PLAYOFF RACE: screen =================
-const LGVIEW_KEY = 'fantasy-hq-leagues-view-v1', RACE_FILTER_KEY = 'fantasy-hq-race-filters-v1';
-let raceFilters = { place: 'all', status: 'all', po: 'all', bye: 'all' };
-try { const v = JSON.parse(localStorage.getItem(RACE_FILTER_KEY) || 'null'); if (v) raceFilters = { ...raceFilters, ...v }; } catch (_) {}
+// ================= PLAYOFF RACE: words =================
 function pctTxt(x) { if (x == null) return '—'; const p = x * 100; return p > 0 && p < 1 ? '<1%' : p < 100 && p > 99 ? '>99%' : Math.round(p) + '%'; }
 function swingTxt(a, b) { if (a == null || b == null) return '—'; const d = Math.round((a - b) * 100); return (d > 0 ? '±' : '') + d; }
+function winsTxt(w) { return `${w} win${w === 1 ? '' : 's'}`; }
+// One scenario (playoffs or bye) as full sentences and as a few words.
+function scenWhat(kind) { return kind === 'bye' ? 'a bye' : 'a playoff spot'; }
+function scenSentence(r, o, kind) {
+  const what = scenWhat(kind), nm = i => escapeHtml(r.names[i]);
+  if (o.kind === 'clinch') return `<b>${o.label}</b> and you clinch ${what}.`;
+  if (o.kind === 'need') {
+    const all = o.n === o.teams.length;
+    const head = all ? (o.n === 1 ? 'this team has to lose' : o.n === 2 ? 'both of these teams have to lose' : `all ${o.n} of these teams have to lose`)
+      : `at least ${o.n} of these teams have to lose`;
+    return `<b>${o.label}</b>, and ${head}: ${o.teams.map(t => `${nm(t.i)} (${winsTxt(r.W[t.i])})${t.opp >= 0 ? `, plays ${t.opp === r.me ? 'you' : nm(t.opp)}` : ''}`).join('; ')}.`;
+  }
+  return `<b>${o.label}</b>: can't clinch ${what} this week${o.medianHelp ? ' on head-to-head results alone (rivals would also have to lose to the median)' : ''}.`;
+}
+function scenShort(sc) {
+  if (!sc) return null;
+  if (sc.status === 'clinched') return '✓ clinched';
+  if (sc.status === 'out') return 'out';
+  const ok = sc.outcomes.filter(o => o.kind !== 'no');
+  if (!ok.length) return null;
+  const best = ok.find(o => o.kind === 'clinch' && o.gain === 1) || ok.find(o => o.kind === 'clinch') || ok.slice().sort((a, b) => a.n - b.n || a.gain - b.gain)[0];
+  const how = best.gain === 2 ? 'win + beat median' : 'win';
+  if (best.kind === 'clinch') return how;
+  const k = best.teams.length;
+  return `${how} + ${best.n === k ? (k === 1 ? 'rival loses' : k === 2 ? 'both rivals lose' : `all ${k} rivals lose`) : `${best.n} of ${k} rivals lose`}`;
+}
+function scenLinesHtml(r) {
+  const block = (sc, kind, title) => {
+    if (!sc) return '';
+    if (sc.status === 'clinched') return `<div class="sc-line"><span class="sc-k">${title}</span><span>✅ Already clinched.</span></div>`;
+    if (sc.status === 'out') return `<div class="sc-line"><span class="sc-k">${title}</span><span>❌ Out of reach.</span></div>`;
+    if (!sc.outcomes.length) return `<div class="sc-line"><span class="sc-k">${title}</span><span>No game to clinch with this week.</span></div>`;
+    return sc.outcomes.map((o, j) => `<div class="sc-line ${o.kind}"><span class="sc-k">${j ? '' : title}</span><span>${scenSentence(r, o, kind)}</span></div>`).join('');
+  };
+  return block(r.byeScen, 'bye', 'Bye') + block(r.scen, 'po', 'Playoffs');
+}
+function injuredNote(r) {
+  if (!r || !r.injured || !r.injured.length) return '';
+  const names = [...new Set(r.injured.map(i => i.name))];
+  return `without ${names.join(', ')}`;
+}
+function pathHtml(r) {
+  const p = r.path;
+  if (!p) return '';
+  const nm = i => escapeHtml(r.names[i]);
+  const rec = i => `${r.W[i]}-${r.L[i]}${r.T[i] ? '-' + r.T[i] : ''}`;
+  const rivals = p.rivals.length ? p.rivals.map(x => `<div class="bp-row">
+      <span class="bp-name">${nm(x.i)}<small>${rec(x.i)}</small></span>
+      <span class="${x.ahead > 0 ? 'neg' : x.ahead < 0 ? 'pos' : ''}">${x.ahead === 0 ? 'tied' : `${Math.abs(x.ahead)} ${x.ahead > 0 ? 'ahead' : 'behind'}`}</span>
+      <span class="${x.pfEdge >= 0 ? 'pos' : 'neg'}">PF ${x.pfEdge >= 0 ? '+' : '−'}${Math.abs(x.pfEdge).toFixed(1)}</span>
+      <span>${x.weeks.length ? 'Wk ' + x.weeks.join(', ') : '<span class="dim">—</span>'}</span></div>`).join('')
+    : '<div class="cw-none">No one is close enough to matter.</div>';
+  const sched = p.sched.map(g => `<span class="bp-wk${g.rival ? ' rival' : ''}"><b>Wk ${g.week}</b>${nm(g.opp)}${g.rival ? ` <small>${winsTxt(r.W[g.opp])}</small>` : ''}</span>`).join('');
+  const big = p.biggest ? `<div class="bp-big">🔥 Biggest game left: <b>Week ${p.biggest.week} vs ${nm(p.biggest.i)}</b> (${p.biggest.d === 0 ? 'tied with you' : `${p.biggest.d} win${p.biggest.d === 1 ? '' : 's'} apart`})</div>` : '';
+  return `<div class="bp-head"><span>Bye rival</span><span>Games</span><span>Tiebreak</span><span>You play</span></div>${rivals}
+    <div class="bp-sub">Your schedule <small>(rivals highlighted)</small></div><div class="bp-sched">${sched || '<span class="dim">No games left</span>'}</div>${big}`;
+}
+
+// ================= PLAYOFF RACE: screen =================
+const LGVIEW_KEY = 'fantasy-hq-leagues-view-v1', RACE_FILTER_KEY = 'fantasy-hq-race-filters-v2', RACE_SORT_KEY = 'fantasy-hq-race-sort-v1';
+let raceFilters = { place: 'all', status: 'all', po: 'all', bye: 'all' };
+try { const v = JSON.parse(localStorage.getItem(RACE_FILTER_KEY) || 'null'); if (v) raceFilters = { ...raceFilters, ...v }; } catch (_) {}
+let raceSort = { key: 'place', dir: 1 };
+try { const v = JSON.parse(localStorage.getItem(RACE_SORT_KEY) || 'null'); if (v && v.key) raceSort = v; } catch (_) {}
 function setLeaguesView(v) {
   document.body.classList.toggle('lgview-race', v === 'race');
   document.querySelectorAll('#lgSwitch [data-lgview]').forEach(b => b.classList.toggle('on', b.dataset.lgview === v));
   try { localStorage.setItem(LGVIEW_KEY, v); } catch (_) {}
-  if (v === 'race') renderRace();
+  if (v === 'race') renderRace(); else if (currentUser) renderLineupsBoard();
 }
 function raceTags(r) {
   const t = [];
-  if (r.cert && r.cert.clinched) t.push(['good', 'Clinched']);
-  else if (r.cert && r.cert.out) t.push(['bad', 'Out']);
+  if (r.cert.clinched) t.push(['good', 'Clinched']);
+  else if (r.cert.out) t.push(['bad', 'Out']);
   else {
-    if (r.cert && r.cert.winIn) t.push(['info', "Win & you're in"]);
-    if (r.couldClinch > 0 && r.weeksLeft > 0) t.push(['warn', `Could clinch ${pctTxt(r.couldClinch)}`]);
+    if (r.cert.winIn) t.push(['info', "Win & you're in"]);
+    else if (r.cert.can) t.push(['warn', 'Can clinch']);
+    if (r.couldClinch > 0 && r.weeksLeft > 0 && (r.cert.winIn || r.cert.can)) t.push(['warn', `Clinch ${pctTxt(r.couldClinch)}`]);
   }
-  if (r.byeCert && r.byeCert.clinched) t.push(['good', 'Bye clinched']);
-  else if (r.byeCert && r.byeCert.winIn) t.push(['info', 'Win & bye locked']);
-  else if (r.couldClinchBye > 0 && r.weeksLeft > 0 && !(r.byeCert && r.byeCert.out)) t.push(['warn', `Bye clinch ${pctTxt(r.couldClinchBye)}`]);
+  if (r.byeCert) {
+    if (r.byeCert.clinched) t.push(['good', 'Bye clinched']);
+    else if (r.byeCert.winIn) t.push(['info', 'Win = bye']);
+    else if (r.byeCert.can && r.weeksLeft > 0) t.push(['warn', `Bye: ${scenShort(r.byeScen)}`]);
+  }
+  if (r.injured && r.injured.length) t.push(['dim', injuredNote(r)]);
   return t;
 }
 function raceStatusKey(r) {
   if (r.cert.clinched) return 'clinched';
   if (r.cert.out) return 'out';
   if (r.cert.winIn) return 'winin';
-  if (r.couldClinch > 0 && r.weeksLeft > 0) return 'could';
+  if (r.cert.can) return 'could';
   return 'alive';
 }
 function raceRowsFor(ids) {
   return allLeagues.filter(l => ids.has(l.league_id) && leagueState[l.league_id] && leagueState[l.league_id].race)
     .map(l => ({ lg: l, r: leagueState[l.league_id].race }));
 }
+function raceFiltersOn() { return Object.values(raceFilters).some(v => v !== 'all'); }
 function raceFilterRow(x) {
   const { r } = x, f = raceFilters;
-  if (f.place === '1' && r.place !== 1) return false;
-  if (f.place === '2' && r.place !== 2) return false;
-  if (f.place === 'bye' && !(r.rules.byes && r.place <= r.rules.byes)) return false;
-  if (f.place === 'in' && r.place > r.rules.P) return false;
-  if (f.place === 'outside' && r.place <= r.rules.P) return false;
-  if (f.status !== 'all' && raceStatusKey(r) !== f.status) return false;
+  if (f.place !== 'all') { const p = Number(f.place); if (p >= 7 ? r.place < 7 : r.place !== p) return false; }
+  const key = raceStatusKey(r);
+  if (f.status === 'could' && key !== 'could' && key !== 'winin') return false;
+  if (f.status !== 'all' && f.status !== 'could' && key !== f.status) return false;
   const po = r.po;
   if (f.po === '90' && po < 0.9) return false;
   if (f.po === '50' && (po < 0.5 || po >= 0.9)) return false;
@@ -8305,6 +8643,13 @@ function raceFilterRow(x) {
   if (f.bye === '0' && bye >= 0.2) return false;
   return true;
 }
+function raceFiltersHtml() {
+  const sel = (key, label, items) => `<label class="rf"><span>${label}</span><select data-race-filter="${key}">${items.map(([v, t]) => `<option value="${v}"${raceFilters[key] === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`;
+  return sel('place', 'Place', [['all', 'Any'], ['1', '1st'], ['2', '2nd'], ['3', '3rd'], ['4', '4th'], ['5', '5th'], ['6', '6th'], ['7', '7th+']]) +
+    sel('status', 'Clinch', [['all', 'Any'], ['winin', 'Win = in'], ['could', 'Can clinch'], ['clinched', 'Clinched'], ['out', 'Out']]) +
+    sel('po', 'Playoffs', [['all', 'Any'], ['90', '90%+'], ['50', '50–90%'], ['10', '10–50%'], ['0', 'Under 10%']]) +
+    sel('bye', 'Bye', [['all', 'Any'], ['50', '50%+'], ['20', '20–50%'], ['0', 'Under 20%']]);
+}
 function renderRaceStatus() {
   const el = document.getElementById('raceStatus');
   if (!el) return;
@@ -8316,6 +8661,17 @@ function renderRaceStatus() {
   const bar = document.getElementById('raceBar');
   if (bar) bar.style.width = raceRunning && raceProgress.total ? `${Math.round(raceProgress.done / raceProgress.total * 100)}%` : '0';
 }
+const RACE_COLS = [
+  ['name', 'League', x => x.lg.name.toLowerCase()],
+  ['place', 'Place', x => x.r.place],
+  ['rec', 'Record', x => -(x.r.record.w + x.r.record.t / 2)],
+  ['opp', 'Opponent', x => (x.r.oppName || '~').toLowerCase()],
+  ['po', 'Playoffs', x => -x.r.po], ['poWin', 'Win', x => -(x.r.poWin ?? -1)], ['poLoss', 'Loss', x => -(x.r.poLoss ?? -1)],
+  ['poSwing', 'Swing', x => -((x.r.poWin ?? 0) - (x.r.poLoss ?? 0))], ['poMagic', 'Magic #', x => x.r.cert.clinched ? -1 : x.r.cert.out ? 999 : x.r.magic ?? 998],
+  ['bye', 'Bye', x => -(x.r.bye ?? -1)], ['byeWin', 'Win', x => -(x.r.byeWin ?? -1)], ['byeLoss', 'Loss', x => -(x.r.byeLoss ?? -1)],
+  ['byeSwing', 'Swing', x => -((x.r.byeWin ?? 0) - (x.r.byeLoss ?? 0))], ['byeMagic', 'Magic #', x => !x.r.byeCert ? 1000 : x.r.byeCert.clinched ? -1 : x.r.byeCert.out ? 999 : x.r.magicBye ?? 998],
+  ['status', 'Status', x => ['clinched', 'winin', 'could', 'alive', 'out'].indexOf(raceStatusKey(x.r))]
+];
 function renderRace() {
   const wrap = document.getElementById('raceWrap');
   if (!wrap || !currentUser) return;
@@ -8323,15 +8679,18 @@ function renderRace() {
   const rows = raceRowsFor(selectedLeagueIds);
   const name = x => `<button type="button" class="race-lg" data-open-league="${x.lg.league_id}">${escapeHtml(x.lg.name)}</button>`;
   // Clinch watch
+  const live = x => !x.r.cert.clinched && !x.r.cert.out;
   const clinched = rows.filter(x => x.r.cert.clinched), out = rows.filter(x => x.r.cert.out);
-  const winIn = rows.filter(x => !x.r.cert.clinched && x.r.cert.winIn);
-  const could = rows.filter(x => !x.r.cert.clinched && !x.r.cert.out && x.r.couldClinch > 0 && x.r.weeksLeft > 0).sort((a, b) => b.r.couldClinch - a.r.couldClinch);
+  const winIn = rows.filter(x => live(x) && x.r.cert.winIn);
+  const byeWinIn = rows.filter(x => x.r.byeCert && !x.r.byeCert.clinched && x.r.byeCert.winIn);
+  const could = rows.filter(x => live(x) && !x.r.cert.winIn && x.r.cert.can).sort((a, b) => b.r.couldClinch - a.r.couldClinch);
   const group = (icon, title, list, extra) => `<div class="cw-group"><div class="cw-title">${icon} ${title} <span>${list.length}</span></div>${list.length
     ? list.map(x => `<div class="cw-row">${name(x)}<span class="cw-extra">${extra ? extra(x) : ''}</span></div>`).join('') : '<div class="cw-none">None right now</div>'}</div>`;
   document.getElementById('raceClinch').innerHTML = `<div class="race-h">Clinch watch</div>
-    <div class="race-sub">"Win and you're in" means guaranteed even if every rival wins out; ties on wins count against you.</div>
+    <div class="race-sub">Exact math, not odds: a spot is locked when fewer teams than there are spots can still reach your win total, even if they win out. Ties on wins count against you.</div>
     ${group('🎯', "Win and you're in", winIn, x => x.r.oppName ? `vs ${escapeHtml(x.r.oppName)}` : '')}
-    ${group('⚡', 'Could clinch this week', could, x => `<b>${pctTxt(x.r.couldClinch)}</b>`)}
+    ${group('🛋️', 'Win and the bye is yours', byeWinIn, x => x.r.oppName ? `vs ${escapeHtml(x.r.oppName)}` : '')}
+    ${group('⚡', 'Could clinch this week', could, x => `${escapeHtml(scenShort(x.r.scen) || '')} · <b>${pctTxt(x.r.couldClinch)}</b>`)}
     ${group('✅', 'Already clinched', clinched, x => x.r.byeCert && x.r.byeCert.clinched ? 'bye too' : x.r.bye != null ? `bye ${pctTxt(x.r.bye)}` : '')}
     ${group('❌', 'Out', out)}`;
   // Swings
@@ -8344,30 +8703,38 @@ function renderRace() {
   };
   document.getElementById('raceSwingPO').innerHTML = swingList('po', 'poWin', 'poLoss', 'Biggest playoff swings', 'No playoff odds riding on this week.');
   document.getElementById('raceSwingBye').innerHTML = swingList('bye', 'byeWin', 'byeLoss', 'Biggest bye swings', 'No bye odds riding on this week.');
-  // Filters + table
-  const sel = (key, opts) => `<label class="rf"><span>${opts.label}</span><select data-race-filter="${key}">${opts.items.map(([v, t]) => `<option value="${v}"${raceFilters[key] === v ? ' selected' : ''}>${t}</option>`).join('')}</select></label>`;
-  document.getElementById('raceFilters').innerHTML =
-    sel('place', { label: 'Place', items: [['all', 'Any'], ['1', '1st'], ['2', '2nd'], ['bye', 'Bye spot'], ['in', 'Playoff spot'], ['outside', 'Outside']] }) +
-    sel('status', { label: 'Clinch', items: [['all', 'Any'], ['clinched', 'Clinched'], ['winin', "Win & in"], ['could', 'Could clinch'], ['alive', 'Still alive'], ['out', 'Out']] }) +
-    sel('po', { label: 'Playoffs', items: [['all', 'Any'], ['90', '90%+'], ['50', '50–90%'], ['10', '10–50%'], ['0', 'Under 10%']] }) +
-    sel('bye', { label: 'Bye', items: [['all', 'Any'], ['50', '50%+'], ['20', '20–50%'], ['0', 'Under 20%']] });
-  const shown = rows.filter(raceFilterRow).sort((a, b) => a.r.place - b.r.place || b.r.po - a.r.po);
+  // This week's clinch scenarios
+  const scRows = rows.filter(x => (x.r.scen && x.r.scen.status === 'open' && x.r.scen.outcomes.length) || (x.r.byeScen && x.r.byeScen.status === 'open' && x.r.byeScen.outcomes.length))
+    .sort((a, b) => Number(b.r.cert.can || (b.r.byeCert && b.r.byeCert.can)) - Number(a.r.cert.can || (a.r.byeCert && a.r.byeCert.can)) || a.r.place - b.r.place);
+  document.getElementById('raceScen').innerHTML = `<div class="race-h">This week's clinch scenarios</div>
+    <div class="race-sub">Every way you can win this week${rows.some(x => x.r.rules.median) ? ' (median leagues: win and beat the median, or win only)' : ''}. "Lose" means losing their head-to-head game.</div>
+    ${scRows.length ? scRows.map(x => `<div class="sc-lg">${name(x)}<small>${ordinal(x.r.place)} · ${x.r.record.w}-${x.r.record.l}${x.r.record.t ? '-' + x.r.record.t : ''}${x.r.oppName ? ' · vs ' + escapeHtml(x.r.oppName) : ''}</small></div>${scenLinesHtml(x.r)}`).join('')
+      : '<div class="cw-none">Nothing left to clinch this week.</div>'}`;
+  // Path to a bye
+  const pRows = rows.filter(x => x.r.path).sort((a, b) => (b.r.bye || 0) - (a.r.bye || 0));
+  document.getElementById('racePath').innerHTML = `<div class="race-h">Path to a bye</div>
+    <div class="race-sub">Your bye rivals, how far ahead or behind they are, the points-for tiebreaker (+ = you lead) and the weeks you still play them.</div>
+    ${pRows.length ? pRows.map(x => `<details class="bp-lg"${racePathOpen.has(x.lg.league_id) ? ' open' : ''} data-path-lid="${x.lg.league_id}"><summary><span class="bp-title">${escapeHtml(x.lg.name)}</span><span class="bp-odds">${pctTxt(x.r.bye)} bye</span></summary>${pathHtml(x.r)}</details>`).join('')
+      : '<div class="cw-none">No bye races left in your leagues.</div>'}`;
+  // Filters + sortable table
+  document.getElementById('raceFilters').innerHTML = raceFiltersHtml();
+  const col = RACE_COLS.find(c => c[0] === raceSort.key) || RACE_COLS[1];
+  const shown = rows.filter(raceFilterRow).sort((a, b) => {
+    const va = col[2](a), vb = col[2](b);
+    return (va < vb ? -1 : va > vb ? 1 : 0) * raceSort.dir || a.r.place - b.r.place || b.r.po - a.r.po;
+  });
   document.getElementById('raceCount').textContent = `${shown.length} of ${rows.length} leagues`;
   const tagsHtml = r => raceTags(r).map(([c, t]) => `<span class="rt ${c}">${escapeHtml(t)}</span>`).join('');
-  const magic = (m, cert) => cert && cert.clinched ? '✓' : cert && cert.out ? '✗' : m == null ? '—' : m;
-  document.getElementById('raceTable').innerHTML = `<thead><tr>
-      <th class="stick">League</th><th>Place</th><th>Record</th><th>This week</th>
-      <th>Playoffs</th><th>Win</th><th>Loss</th><th>Swing</th><th>Bye</th><th>Win</th><th>Loss</th><th>Swing</th>
-      <th>Status</th><th>Magic #</th><th>Bye magic #</th></tr></thead><tbody>${shown.map(x => { const r = x.r; return `
+  const magic = (m, cert) => !cert ? '—' : cert.clinched ? '✓' : cert.out ? '✗' : m == null ? '—' : m;
+  document.getElementById('raceTable').innerHTML = `<thead><tr>${RACE_COLS.map(([k, t], i) => `<th class="${i ? '' : 'stick'}${k === raceSort.key ? ' sorted' : ''}${k.startsWith('bye') ? ' byecol' : ''}" data-race-sort="${k}">${t}${k === raceSort.key ? (raceSort.dir > 0 ? ' ▲' : ' ▼') : ''}</th>`).join('')}</tr></thead><tbody>${shown.map(x => { const r = x.r; return `
     <tr data-open-league="${x.lg.league_id}">
       <td class="stick">${escapeHtml(x.lg.name)}</td>
       <td><b>${ordinal(r.place)}</b><small> /${r.n}</small></td>
       <td>${r.record.w}-${r.record.l}${r.record.t ? '-' + r.record.t : ''}</td>
       <td class="opp">${r.oppName ? escapeHtml(r.oppName) : '—'}</td>
-      <td class="pct"><b>${pctTxt(r.po)}</b></td><td class="pos">${pctTxt(r.poWin)}</td><td class="neg">${pctTxt(r.poLoss)}</td><td>${swingTxt(r.poWin, r.poLoss)}</td>
-      <td class="pct"><b>${pctTxt(r.bye)}</b></td><td class="pos">${pctTxt(r.byeWin)}</td><td class="neg">${pctTxt(r.byeLoss)}</td><td>${swingTxt(r.byeWin, r.byeLoss)}</td>
+      <td class="pct"><b>${r.cert.clinched ? '✓' : pctTxt(r.po)}</b></td><td class="pos">${pctTxt(r.poWin)}</td><td class="neg">${pctTxt(r.poLoss)}</td><td>${swingTxt(r.poWin, r.poLoss)}</td><td>${magic(r.magic, r.cert)}</td>
+      <td class="pct"><b>${r.byeCert && r.byeCert.clinched ? '✓' : pctTxt(r.bye)}</b></td><td class="pos">${pctTxt(r.byeWin)}</td><td class="neg">${pctTxt(r.byeLoss)}</td><td>${swingTxt(r.byeWin, r.byeLoss)}</td><td>${magic(r.magicBye, r.byeCert)}</td>
       <td class="tags">${tagsHtml(r)}</td>
-      <td>${magic(r.magic, r.cert)}</td><td>${r.rules.byes ? magic(r.magicBye, r.byeCert) : '—'}</td>
     </tr>`; }).join('')}</tbody>`;
   // Bye targets
   const tgt = (t, r) => {
@@ -8375,31 +8742,113 @@ function renderRace() {
     const need = Math.ceil(t - r.myW), left = r.left;
     if (need <= 0) return `<b>${t}</b> <span class="pos">already there</span>`;
     if (need > left) return `<b>${t}</b> <span class="dim">(+${need}, only ${left} left)</span>`;
-    return `<b>${t}</b> <span>+${need} of ${left} left</span>`;
+    return `<b>${t}</b> <span>+${need} of ${left} games left</span>`;
   };
   const tRows = rows.filter(x => x.r.targets && x.r.weeksLeft > 0 && !(x.r.byeCert && (x.r.byeCert.clinched || x.r.byeCert.out))).sort((a, b) => (b.r.bye || 0) - (a.r.bye || 0));
   document.getElementById('raceTargets').innerHTML = `<div class="race-h">Bye targets</div>
-    <div class="race-sub">Final win total you need${rows.some(x => x.r.rules.median) ? ' (median-game wins count)' : ''}. "+X of Y" = more wins needed out of the games you have left.</div>
+    <div class="race-sub">Final win total that gives you about a 50% and 80% bye chance (from the simulation), and the total that guarantees it${rows.some(x => x.r.rules.median) ? ' (median-game wins count)' : ''}. "+X of Y" = more wins needed out of the games you have left.</div>
     ${tRows.length ? `<div class="bt-head"><span></span><span>~50% bye</span><span>~80% bye</span><span>Guaranteed</span></div>` + tRows.map(x => `
       <div class="bt-row">${name(x)}<span>${tgt(x.r.targets.t50, x.r)}</span><span>${tgt(x.r.targets.t80, x.r)}</span><span>${tgt(x.r.targets.sure, x.r)}</span></div>`).join('')
       : '<div class="cw-none">No bye races left in your leagues.</div>'}`;
   const inj = rows.flatMap(x => x.r.injured.map(i => ({ ...i, lg: x.lg })));
-  document.getElementById('raceInjuries').innerHTML = inj.length ? `🩼 Counted as out for the season: ${[...new Set(inj.map(i => i.name))].map(escapeHtml).join(', ')}. <button type="button" class="race-link" data-tab-go-settings>Edit list</button>` : '';
+  document.getElementById('raceInjuries').innerHTML = inj.length ? `🩼 Odds are without (out for the season): ${[...new Set(inj.map(i => i.name))].map(escapeHtml).join(', ')}. <button type="button" class="race-link" data-tab-go-settings>Edit list</button>` : '';
 }
+const racePathOpen = new Set();
+document.addEventListener('toggle', e => {
+  const d = e.target; if (!d.matches || !d.matches('[data-path-lid]')) return;
+  if (d.open) racePathOpen.add(d.dataset.pathLid); else racePathOpen.delete(d.dataset.pathLid);
+}, true);
 document.addEventListener('change', e => {
   const s = e.target.closest('[data-race-filter]'); if (!s) return;
   raceFilters[s.dataset.raceFilter] = s.value;
   try { localStorage.setItem(RACE_FILTER_KEY, JSON.stringify(raceFilters)); } catch (_) {}
-  renderRace();
+  if (document.body.classList.contains('lgview-race')) renderRace(); else renderLineupsBoard();
 });
 document.addEventListener('click', e => {
   const v = e.target.closest('#lgSwitch [data-lgview]');
   if (v) { setLeaguesView(v.dataset.lgview); return; }
   if (e.target.closest('#raceRerun')) { runRaceAll(); return; }
   if (e.target.closest('[data-tab-go-settings]')) { if (window.showHQTab) showHQTab('settings', true); return; }
-  const open = e.target.closest('#raceWrap [data-open-league]');
+  if (e.target.closest('#lgFiltersClear')) {
+    raceFilters = { place: 'all', status: 'all', po: 'all', bye: 'all' };
+    try { localStorage.setItem(RACE_FILTER_KEY, JSON.stringify(raceFilters)); } catch (_) {}
+    renderLineupsBoard(); return;
+  }
+  const th = e.target.closest('[data-race-sort]');
+  if (th) {
+    const k = th.dataset.raceSort;
+    raceSort = raceSort.key === k ? { key: k, dir: -raceSort.dir } : { key: k, dir: 1 };
+    try { localStorage.setItem(RACE_SORT_KEY, JSON.stringify(raceSort)); } catch (_) {}
+    renderRace(); return;
+  }
+  const open = e.target.closest('#raceWrap [data-open-league], #gdRace [data-open-league]');
   if (open) openLeague(open.dataset.openLeague);
 });
+
+// ================= GAME DAY: clinch scenarios + bye race rooting =================
+function computeByeRooting() {
+  const by = {};
+  allLeagues.forEach(lg => {
+    if (!rootingHas(lg.league_id)) return;
+    const st = leagueState[lg.league_id], r = st && st.race;
+    if (!r || !r.byeSwing || !r.byeCert || r.byeCert.clinched || r.byeCert.out || r.weeksLeft < 1) return;
+    r.weekStarters.forEach((pids, i) => {
+      const d = r.byeSwing[i];
+      if (d == null || Math.abs(d) < 0.005) return;
+      pids.forEach(pid => {
+        const pl = playerLabel(pid);
+        if (isForcedOut(pl.name) || !gameIsSelectedForTeam(pl.team)) return;
+        const e = by[pid] = by[pid] || { id: pid, name: pl.name, pos: pl.pos, team: pl.team, total: 0, rows: [] };
+        e.total += d;
+        e.rows.push({ lg, team: r.names[i], mine: i === r.me, opp: i === r.opp, d });
+      });
+    });
+  });
+  return Object.values(by);
+}
+const gdOpen = new Set();
+function renderGameDayRace() {
+  const el = document.getElementById('gdRace');
+  if (!el || !currentUser) return;
+  const rows = raceRowsFor(rootingIds());
+  if (!rows.length) {
+    el.innerHTML = `<div class="race-card"><div class="race-h">Clinch scenarios this week</div><div class="cw-none">${raceRunning ? 'Simulating your leagues…' : 'Waiting for your leagues to load…'}</div></div>`;
+    return;
+  }
+  // Clinch scenarios: one line per league
+  const sc = rows.map(x => {
+    const bits = [];
+    const b = scenShort(x.r.byeScen), p = scenShort(x.r.scen);
+    const open = s => s && s.status === 'open' && s.outcomes.some(o => o.kind !== 'no');
+    if (!open(x.r.byeScen) && !open(x.r.scen)) return null;
+    if (x.r.byeScen && b) bits.push(`Bye: ${b}`);
+    if (p) bits.push(`Playoffs: ${p}`);
+    return { ...x, line: bits.join(' · ') };
+  }).filter(Boolean).sort((a, b) => a.r.place - b.r.place);
+  const clinchCard = `<div class="race-card"><div class="race-h">Clinch scenarios this week <span class="race-count">${sc.length} league${sc.length === 1 ? '' : 's'}</span></div>
+    <div class="race-sub">Exact math. Tap a league for the details.</div>
+    ${sc.length ? sc.map(x => `<details class="gd-sc" data-gd-open="sc${x.lg.league_id}"${gdOpen.has('sc' + x.lg.league_id) ? ' open' : ''}><summary><span class="gd-sc-name">${escapeHtml(x.lg.name)}<small>${x.r.oppName ? 'vs ' + escapeHtml(x.r.oppName) : ''}</small></span><span class="gd-sc-line">${escapeHtml(x.line)}</span></summary>
+      <div class="gd-sc-body">${scenLinesHtml(x.r)}<button type="button" class="race-link" data-open-league="${x.lg.league_id}">Open league ›</button></div></details>`).join('')
+      : '<div class="cw-none">Nothing you can clinch this week in these leagues.</div>'}</div>`;
+  // Bye race rooting
+  const all = computeByeRooting();
+  const forL = all.filter(e => e.total > 0.005).sort((a, b) => b.total - a.total).slice(0, 12);
+  const agL = all.filter(e => e.total < -0.005).sort((a, b) => a.total - b.total).slice(0, 12);
+  const pts = d => `${d > 0 ? '+' : '−'}${Math.abs(d * 100).toFixed(d * 100 >= 10 || d * 100 <= -10 ? 0 : 1)}`;
+  const list = (arr, cls) => arr.length ? arr.map(e => `<details class="br-row ${cls}" data-gd-open="br${cls}${e.id}"${gdOpen.has('br' + cls + e.id) ? ' open' : ''}><summary>
+      <span class="pos-tag" data-pos="${escapeHtml(e.pos)}">${escapeHtml(e.pos)}</span><span class="br-name">${escapeHtml(e.name)}<small>${escapeHtml(e.team)} · ${e.rows.length} league${e.rows.length === 1 ? '' : 's'}</small></span>
+      <span class="br-n">${pts(e.total)}<small>bye pts</small></span></summary>
+      <div class="br-lgs">${e.rows.sort((a, b) => Math.abs(b.d) - Math.abs(a.d)).map(r => `<div class="br-lg"><span>${escapeHtml(r.lg.name)}<small>${r.mine ? 'your team' : escapeHtml(r.team) + (r.opp ? ' (your opponent)' : '')}</small></span><b class="${r.d > 0 ? 'pos' : 'neg'}">${pts(r.d)}</b></div>`).join('')}</div></details>`).join('')
+    : '<div class="cw-none">Nobody.</div>';
+  const byeCard = `<div class="race-card"><div class="race-h">Bye race: who to root for</div>
+    <div class="race-sub">For every team in your bye races, how much your bye odds move when it wins vs. loses this week, given to each of its starters and added up across leagues (percentage points).</div>
+    ${forL.length || agL.length ? `<div class="br-cols"><div><div class="br-h for">🟢 Root for</div>${list(forL, 'for')}</div><div><div class="br-h against">🔴 Root against</div>${list(agL, 'against')}</div></div>` : '<div class="cw-none">No bye races riding on this week.</div>'}</div>`;
+  el.innerHTML = clinchCard + byeCard;
+}
+document.addEventListener('toggle', e => {
+  const d = e.target; if (!d.matches || !d.matches('[data-gd-open]')) return;
+  if (d.open) gdOpen.add(d.dataset.gdOpen); else gdOpen.delete(d.dataset.gdOpen);
+}, true);
 
 // ================= Out for the season (Settings) =================
 function renderSeasonOut() {
@@ -8408,16 +8857,19 @@ function renderSeasonOut() {
   const auto = new Map();
   allLeagues.forEach(lg => ((leagueState[lg.league_id] || {}).allRosters || []).forEach(r => (r.players || []).forEach(pid => {
     const p = (playersMap || {})[pid];
-    if (p && SEASON_ENDING_RE.test(`${p.injury_notes || ''} ${p.injury_body_part || ''}`)) auto.set(pid, `${playerLabel(pid).name}${p.injury_body_part ? ' (' + p.injury_body_part + ')' : ''}`);
+    if (seasonEndingAuto(p)) auto.set(pid, `${playerLabel(pid).name} · ${p.injury_status}${p.injury_body_part ? ' (' + p.injury_body_part + ')' : ''}`);
   })));
   el.innerHTML = `
-    <div class="so-label">From Sleeper's injury notes (ACL, Achilles, ruptured, torn)</div>
+    <div class="so-label">Always counted</div>
+    <div class="so-chips">${SEASON_OUT_ALWAYS.map(n => `<span class="so-chip auto">${escapeHtml(n)}</span>`).join('')}</div>
+    <div class="so-label">From Sleeper (Out/Doubtful/IR/PUP/NFI/DNR/Sus and the notes say ACL, Achilles, ruptured, torn or season)</div>
     <div class="so-chips">${auto.size ? [...auto.values()].map(n => `<span class="so-chip auto">${escapeHtml(n)}</span>`).join('') : '<span class="dim">None right now</span>'}</div>
     <div class="so-label">Added by you</div>
     <div class="so-chips">${seasonOutManual.length ? seasonOutManual.map((n, i) => `<span class="so-chip">${escapeHtml(n)}<button type="button" data-so-remove="${i}" aria-label="Remove ${escapeHtml(n)}">✕</button></span>`).join('') : '<span class="dim">Nobody yet</span>'}</div>
     <div class="so-add"><input id="soInput" type="text" placeholder="Player name, e.g. Malik Nabers" autocomplete="off"><button type="button" id="soAdd">Add</button></div>`;
 }
 function saveSeasonOut() {
+  seasonOutNames = null;
   try { localStorage.setItem(SEASON_OUT_KEY, JSON.stringify(seasonOutManual)); } catch (_) {}
   renderSeasonOut();
   runRaceAll();

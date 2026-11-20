@@ -1,0 +1,8 @@
+{
+  "name": "fantasy-hq",
+  "private": true,
+  "description": "Fantasy HQ phone app (single index.html). No build step; nothing to install to run the app.",
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  }
+}

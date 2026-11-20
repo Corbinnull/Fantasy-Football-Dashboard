@@ -14,3 +14,8 @@ Start/sit command center for all your Sleeper leagues, built as an installable p
 3. iPhone: Share → **Add to Home Screen**. Android: ⋮ → **Install app**.
 
 The app remembers your Sleeper username and loads your leagues as soon as it opens.
+
+## Tests
+`npm test` (or `node --test tests/*.test.js`). No packages needed.
+- `tests/pure.test.js` checks the playoff simulator, exact clinch math, magic numbers, injuries and money rules, loaded straight from the `fhqPure` block in `index.html`.
+- `tests/smoke.test.js` opens the app in headless Chromium against made-up Sleeper data and visits every screen (skipped if Playwright isn't installed).
