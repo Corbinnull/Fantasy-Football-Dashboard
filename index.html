@@ -4735,6 +4735,12 @@ leagueCheckGrid.addEventListener('change', (e) => {
   if (!cb) return;
   const id = cb.dataset.league;
   if (cb.checked) selectedLeagueIds.add(id); else selectedLeagueIds.delete(id);
+  // Switching a long-shot league back on yourself keeps it on; switching it off forgets that.
+  if (typeof keepOnSet === 'function') {
+    const keep = keepOnSet();
+    if (cb.checked && isLongShot(id)) keep.add(id); else if (!cb.checked) keep.delete(id);
+    saveKeepOn(keep);
+  }
   saveOffLeagues(); afterLeagueSelectionChange();
 });
 const OFF_LEAGUES_KEY = 'fantasy-hq-off-leagues-v1';
@@ -8560,21 +8566,23 @@ async function runRaceAll() {
     if (raceQueued) runRaceAll();
   }
 }
-// Leagues where you have under a 1% shot at the playoffs get turned off automatically, once.
-// Each one is remembered, so if you turn it back on it stays on.
-const AUTO_OFF_KEY = 'fantasy-hq-auto-off-v1', AUTO_OFF_PCT = 0.01;
+// Leagues where you have under a 1% shot at the playoffs get turned off automatically every
+// time the odds update. The only ones left on are leagues you switch back on yourself, one at
+// a time (or with Undo); "All" doesn't count.
+const KEEP_ON_KEY = 'fantasy-hq-keep-on-v1', AUTO_OFF_PCT = 0.01;
 let autoOffJust = [];
-function autoOffDone() { try { return new Set(JSON.parse(localStorage.getItem(AUTO_OFF_KEY) || '[]')); } catch (_) { return new Set(); } }
+function keepOnSet() { try { return new Set(JSON.parse(localStorage.getItem(KEEP_ON_KEY) || '[]')); } catch (_) { return new Set(); } }
+function saveKeepOn(set) { try { localStorage.setItem(KEEP_ON_KEY, JSON.stringify([...set])); } catch (_) {} }
+function isLongShot(id) { const r = (leagueState[id] || {}).race; return !!(r && !r.cert.clinched && r.po < AUTO_OFF_PCT); }
 function autoDeselectLongShots() {
-  const done = autoOffDone(), now = [];
+  const keep = keepOnSet(), now = [];
   allLeagues.forEach(lg => {
-    const r = (leagueState[lg.league_id] || {}).race, id = lg.league_id;
-    if (!r || done.has(id) || !selectedLeagueIds.has(id) || r.cert.clinched || !(r.po < AUTO_OFF_PCT)) return;
-    selectedLeagueIds.delete(id); done.add(id); now.push(id);
+    const id = lg.league_id;
+    if (keep.has(id) || !selectedLeagueIds.has(id) || !isLongShot(id)) return;
+    selectedLeagueIds.delete(id); now.push(id);
   });
   if (!now.length) return;
-  try { localStorage.setItem(AUTO_OFF_KEY, JSON.stringify([...done])); } catch (_) {}
-  autoOffJust = autoOffJust.concat(now);
+  autoOffJust = [...new Set(autoOffJust.concat(now))];
   buildCheckboxes(); saveOffLeagues(); afterLeagueSelectionChange();
   renderAutoOffNote();
 }
@@ -8589,7 +8597,9 @@ function renderAutoOffNote() {
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-auto-off]'); if (!b) return;
   if (b.dataset.autoOff === 'undo') {
-    autoOffJust.forEach(id => selectedLeagueIds.add(id));
+    const keep = keepOnSet();
+    autoOffJust.forEach(id => { selectedLeagueIds.add(id); keep.add(id); });
+    saveKeepOn(keep);
     buildCheckboxes(); saveOffLeagues(); afterLeagueSelectionChange();
   }
   autoOffJust = [];
