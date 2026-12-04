@@ -2716,7 +2716,7 @@ body.lp-open > :not(#lpSheet):not(script){display:none!important}
 body:not(.hq-loaded) .lg-switch,body:not(.hq-loaded) .race-wrap{display:none!important}
 .race-wrap{display:none}
 body.lgview-race .race-wrap{display:flex}
-body.lgview-race #panel-lineups > :not(.lg-switch):not(.race-wrap):not(.tab-empty){display:none!important}
+body.lgview-race #panel-lineups > :not(.lg-switch):not(.race-wrap):not(.tab-empty):not(.auto-off){display:none!important}
 .race-wrap{flex-direction:column;gap:10px;max-width:1100px;margin:8px auto 0;padding:0 24px 16px}
 .race-status{display:flex;align-items:center;gap:10px;justify-content:space-between;font:500 12.5px 'Inter',sans-serif;color:var(--text-dim)}
 .race-rerun{flex-shrink:0;min-height:34px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font:700 12.5px 'Inter',sans-serif;cursor:pointer}
@@ -2983,6 +2983,14 @@ body.lgview-race #panel-lineups > :not(.lg-switch):not(.race-wrap):not(.tab-empt
 .fin-best{font-size:15px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ps-scope{font:600 12.5px 'Inter',sans-serif;color:var(--text-dim);margin:0 0 8px}
 .ps-scope small{font-weight:500}
+.ps-locked{display:flex;align-items:center;gap:10px;font:500 12.5px/1.4 'Inter',sans-serif;color:var(--text-dim);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:0 0 10px}
+.ps-locked span{flex:1;min-width:0}
+.auto-off{display:flex;align-items:center;gap:8px;max-width:1100px;margin:8px auto 0;padding:10px 12px;font:500 13px/1.4 'Inter',sans-serif;color:var(--text);background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.auto-off[hidden]{display:none!important}
+.auto-off span{flex:1;min-width:0}
+.auto-off button{flex-shrink:0;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--text);font:700 12.5px 'Inter',sans-serif;cursor:pointer}
+@media (max-width:760px){.auto-off{margin-left:14px;margin-right:14px}}
+.ps-locked button{flex-shrink:0;min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--text);font:700 12.5px 'Inter',sans-serif;cursor:pointer}
 /* ---- Game Day: clinch card, bye race, compact rooting guide ---- */
 .gd-race{display:flex;flex-direction:column;gap:10px;max-width:1100px;margin:10px auto 0;padding:0 24px}
 .gd-sc{border-top:1px solid var(--line)}
@@ -3371,6 +3379,7 @@ body.lgview-race #panel-lineups > :not(.lg-switch):not(.race-wrap):not(.tab-empt
 <main class="hq-panels">
   <section class="hq-panel" id="panel-lineups" role="tabpanel"><div class="tab-empty">Load your Sleeper leagues above to see your lineups.</div>
     <div class="lg-switch" id="lgSwitch" role="tablist" aria-label="Leagues view"><button type="button" data-lgview="leagues" class="on">My leagues</button><button type="button" data-lgview="race">🏁 Playoff race</button></div>
+    <div class="auto-off" id="autoOffNote" hidden></div>
     <div class="race-wrap" id="raceWrap">
       <div class="race-status" id="raceStatus"></div><div class="race-prog"><i id="raceBar"></i></div>
       <div class="race-card" id="raceClinch"></div>
@@ -6788,6 +6797,14 @@ function rootingIds() {
   return new Set([...liveVisibleIds].filter(id => selectedLeagueIds.has(id)));
 }
 function rootingHas(id) { return rootingIds().has(id); }
+// A league where your playoff bye is locked up doesn't matter again until the playoffs, so
+// player search leaves it out through the regular season and the bye week itself.
+let psShowByeLocked = false;
+function byeLocked(lid) {
+  const st = leagueState[lid], r = st && st.race;
+  return !!(r && r.byeCert && r.byeCert.clinched && (Number(weekSelect.value) || 0) <= r.rules.regEnd + 1);
+}
+function searchSkips(lid) { return !psShowByeLocked && byeLocked(lid); }
 function renderRootScope() {
   const el = document.getElementById('rootScope');
   if (!el) return;
@@ -7458,7 +7475,7 @@ function searchPlayerAcrossSelectedLeagues(query) {
   const opponentBench = [];
 
   allLeagues.forEach(lg => {
-    if (!rootingHas(lg.league_id)) return;
+    if (!rootingHas(lg.league_id) || searchSkips(lg.league_id)) return;
     const state = leagueState[lg.league_id];
     if (!state) return;
 
@@ -8196,7 +8213,7 @@ function psCollect() {
   };
   const scope = rootingIds();     // leagues you have on, narrowed by Game Day's Close/Behind/Ahead filter
   allLeagues.forEach(lg => {
-    if (!scope.has(lg.league_id)) return;
+    if (!scope.has(lg.league_id) || searchSkips(lg.league_id)) return;
     const st = leagueState[lg.league_id];
     if (!st || !Array.isArray(st.players)) return;
     st.players.forEach(p => add(p, lg, p.starting ? 'start' : 'bench'));
@@ -8246,9 +8263,13 @@ function renderPlayerSheet() {
   }
   const all = psPlayers();
   const q = normalizeFantasyName(psInput.value);
-  const scopeN = [...rootingIds()].filter(id => leagueState[id]).length;
+  const lockedIds = [...rootingIds()].filter(id => leagueState[id] && byeLocked(id));
+  const scopeN = [...rootingIds()].filter(id => leagueState[id] && !searchSkips(id)).length;
   const scopeLbl = liveFilter.mode !== 'all' && liveVisibleIds ? { close: '🔥 Close', behind: 'Behind', ahead: 'Ahead' }[liveFilter.mode] + ' matchups only' : 'leagues you have on';
-  const scopeHtml = `<div class="ps-scope">Searching ${scopeN} league${scopeN === 1 ? '' : 's'} <small>(${scopeLbl})</small></div>`;
+  const lockedNames = lockedIds.map(id => (allLeagues.find(l => l.league_id === id) || {}).name).filter(Boolean);
+  const scopeHtml = `<div class="ps-scope">Searching ${scopeN} league${scopeN === 1 ? '' : 's'} <small>(${scopeLbl})</small></div>`
+    + (lockedIds.length ? `<div class="ps-locked"><span>${psShowByeLocked ? `Including ${lockedIds.length} league${lockedIds.length === 1 ? '' : 's'} with your bye locked up.` : `🛌 Skipping ${lockedIds.length} league${lockedIds.length === 1 ? '' : 's'} with your bye locked up: ${lockedNames.map(escapeHtml).join(', ')}.`}</span>
+      <button type="button" data-ps-locked>${psShowByeLocked ? 'Hide them' : 'Show anyway'}</button></div>` : '');
   const pick = list => `<div class="ps-picks">${list.map(e => `<button type="button" class="ps-pick${psPicked === e.id ? ' on' : ''}" data-ps-id="${e.id}" data-ps-name="${escapeHtml(e.name)}">${escapeHtml(e.name)} <span class="ps-meta">${e.start.length ? '🟢' + e.start.length : ''}${e.vs.length ? ' 🔴' + e.vs.length : ''}</span></button>`).join('')}</div>`;
   if (!q) {
     if (psPicked) { const e = all.find(x => x.id === psPicked); if (e) { psBody.innerHTML = scopeHtml + psCard(e); return; } }
@@ -8301,6 +8322,7 @@ psInput.addEventListener('input', () => {
 });
 psInput.addEventListener('keydown', e => { if (e.key === 'Enter') psInput.blur(); });
 psBody.addEventListener('click', e => {
+  if (e.target.closest('[data-ps-locked]')) { psShowByeLocked = !psShowByeLocked; psInvalidate(); renderPlayerSheet(); return; }
   const b = e.target.closest('[data-ps-id]'); if (!b) return;
   psPicked = b.dataset.psId;
   if (!psInput.value.trim()) psInput.value = b.dataset.psName;
@@ -8538,7 +8560,44 @@ async function runRaceAll() {
     if (raceQueued) runRaceAll();
   }
 }
+// Leagues where you have under a 1% shot at the playoffs get turned off automatically, once.
+// Each one is remembered, so if you turn it back on it stays on.
+const AUTO_OFF_KEY = 'fantasy-hq-auto-off-v1', AUTO_OFF_PCT = 0.01;
+let autoOffJust = [];
+function autoOffDone() { try { return new Set(JSON.parse(localStorage.getItem(AUTO_OFF_KEY) || '[]')); } catch (_) { return new Set(); } }
+function autoDeselectLongShots() {
+  const done = autoOffDone(), now = [];
+  allLeagues.forEach(lg => {
+    const r = (leagueState[lg.league_id] || {}).race, id = lg.league_id;
+    if (!r || done.has(id) || !selectedLeagueIds.has(id) || r.cert.clinched || !(r.po < AUTO_OFF_PCT)) return;
+    selectedLeagueIds.delete(id); done.add(id); now.push(id);
+  });
+  if (!now.length) return;
+  try { localStorage.setItem(AUTO_OFF_KEY, JSON.stringify([...done])); } catch (_) {}
+  autoOffJust = autoOffJust.concat(now);
+  buildCheckboxes(); saveOffLeagues(); afterLeagueSelectionChange();
+  renderAutoOffNote();
+}
+function renderAutoOffNote() {
+  const el = document.getElementById('autoOffNote');
+  if (!el) return;
+  const names = autoOffJust.map(id => (allLeagues.find(l => l.league_id === id) || {}).name).filter(Boolean);
+  el.hidden = !names.length;
+  el.innerHTML = names.length ? `<span>🚫 Turned off ${names.length} league${names.length === 1 ? '' : 's'} where you have under a 1% shot at the playoffs: ${names.map(escapeHtml).join(', ')}.</span>
+    <button type="button" data-auto-off="undo">Undo</button><button type="button" data-auto-off="ok">OK</button>` : '';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-auto-off]'); if (!b) return;
+  if (b.dataset.autoOff === 'undo') {
+    autoOffJust.forEach(id => selectedLeagueIds.add(id));
+    buildCheckboxes(); saveOffLeagues(); afterLeagueSelectionChange();
+  }
+  autoOffJust = [];
+  renderAutoOffNote();
+});
 function raceAfterRun() {
+  autoDeselectLongShots();
+  if (typeof psInvalidate === 'function') { psInvalidate(); renderPlayerSheet(); }   // bye-locked leagues drop out of search
   const tab = activeTab();
   if (tab === 'lineups' || tab === 'gameday') renderActiveTab();
   if (tab === 'finances') renderFinances();
