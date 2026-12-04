@@ -4879,6 +4879,20 @@ function leagueEdges(lid) {
   const st = leagueState[lid];
   return cached('edges', lid, () => (st && Array.isArray(st.players)) ? computeFantasyLineEdges(st.players, leagueSlots(st)) : []);
 }
+// Starting spots nobody fills, plus the best healthy bench player who could fill one.
+function emptySlotInfo(state) {
+  const slots = leagueSlots(state), starters = state.players.filter(p => p.starting);
+  if (starters.length >= slots.length) return null;
+  const used = new Set(assignSlots(starters, slots) || []);
+  const labels = slots.filter((_, i) => !used.has(i));
+  if (!labels.length) return null;
+  const line = p => p.fantasyLine != null ? Number(p.fantasyLine) : -1;
+  const fill = state.players
+    .filter(p => !p.starting && !isForcedOut(p.name) && !isLockedTeam(p.team) && labels.some(sl => slotAccepts(sl, p.pos))
+      && isValidStartingLineup(state.players.map(q => q === p ? { ...q, starting: true } : q), slots))
+    .sort((a, b) => line(b) - line(a))[0] || null;
+  return { labels, fill };
+}
 function leagueActionReasons(lid) { return cached('reasons', lid, () => computeLeagueActionReasons(lid)); }
 function computeLeagueActionReasons(lid) {
   const state = leagueState[lid];
@@ -4886,6 +4900,9 @@ function computeLeagueActionReasons(lid) {
   const reasons = [];
   const players = state.players;
   const edges = leagueEdges(lid);
+  const empty = emptySlotInfo(state);
+  if (empty) reasons.push({ kind: 'empty', icon: '⛔', label: 'EMPTY',
+    text: `Empty ${empty.labels.map(sl => sl.replace(/_/g, ' ')).join(', ')} spot${empty.labels.length > 1 ? 's' : ''} → ${empty.fill ? `start ${empty.fill.name}` : 'no bench player fits, check Waivers'}` });
   const out = players.filter(p => p.starting && isForcedOut(p.name));
   const pairOut = {}, usedIn = {};
   edges.forEach(e => { if (pairOut[e.starter.id] || usedIn[e.bench.id]) return; pairOut[e.starter.id] = e; usedIn[e.bench.id] = true; });
@@ -7734,8 +7751,12 @@ function renderLeagueDetail() {
   const waiver = reasons.find(r => r.kind === 'waiver');
   const waiverRow = waiver ? `<div class="fix-row"><div class="fix-text">Free agent upgrade<small>${escapeHtml(waiver.text)}</small></div>
     <button type="button" class="fix-btn ghost" data-tab-go="waivers">Waivers</button></div>` : '';
-  const anyFix = fixRows || noSubRows || waiverRow;
-  const fixBox = anyFix && !st.doneFlag ? `<div class="lgd-fix"><div class="lgd-fix-title">⚠ To fix</div>${fixRows}${noSubRows}${waiverRow}</div>`
+  const empty = emptySlotInfo(st);
+  const emptyRow = empty ? `<div class="fix-row"><div class="fix-text">Empty ${escapeHtml(empty.labels.map(sl => sl.replace(/_/g, ' ')).join(', '))} spot${empty.labels.length > 1 ? 's' : ''}
+      <small>${empty.fill ? `Start ${escapeHtml(empty.fill.name)}${empty.fill.fantasyLine != null ? ` (${Number(empty.fill.fantasyLine).toFixed(1)})` : ''}` : 'No healthy bench player fits. Check Waivers.'}</small></div>
+    ${empty.fill ? `<button type="button" class="fix-btn" data-swap-league="${lid}" data-swap-in="${escapeHtml(empty.fill.id)}" data-swap-out="">Start him</button>` : '<button type="button" class="fix-btn ghost" data-tab-go="waivers">Waivers</button>'}</div>` : '';
+  const anyFix = emptyRow || fixRows || noSubRows || waiverRow;
+  const fixBox = anyFix && !st.doneFlag ? `<div class="lgd-fix"><div class="lgd-fix-title">⚠ To fix</div>${emptyRow}${fixRows}${noSubRows}${waiverRow}</div>`
     : `<div class="lgd-ok">${st.doneFlag && anyFix ? '✓ Marked done' : '✓ Lineup looks good'}</div>`;
 
   const changed = st.players.some(p => p.starting !== p.wasStarting);
@@ -8017,6 +8038,7 @@ function onLeagueAction(e) {
     const pin = st && st.players.find(p => p.id === sw.dataset.swapIn);
     const pout = st && st.players.find(p => p.id === sw.dataset.swapOut);
     if (pin && pout && !isLockedTeam(pin.team) && !isLockedTeam(pout.team)) { pout.starting = false; pin.starting = true; refreshLeague(sw.dataset.swapLeague); }
+    else if (pin && !sw.dataset.swapOut && !isLockedTeam(pin.team)) { pin.starting = true; refreshLeague(sw.dataset.swapLeague); }   // fill an empty spot
     return;
   }
   const doneBtn = e.target.closest('.done-toggle');
