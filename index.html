@@ -2492,7 +2492,7 @@ body.lg-open{overflow:hidden}
 body.lg-open > :not(#lgSheet):not(#psSheet):not(script){display:none!important}
 .lg-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 12px;border-bottom:1px solid var(--line);max-width:760px;width:100%;margin:0 auto}
 .lg-back{background:none;border:none;color:var(--accent);font:600 17px 'Inter',sans-serif;padding:10px 4px;min-height:44px;cursor:pointer}
-.lg-open{color:var(--text)!important;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:600 13.5px 'Inter',sans-serif;text-decoration:none;white-space:nowrap}
+a.lg-open{color:var(--text)!important;border:1px solid var(--line);border-radius:10px;padding:9px 12px;font:600 13.5px 'Inter',sans-serif;text-decoration:none;white-space:nowrap}
 .lg-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:14px 16px calc(28px + env(safe-area-inset-bottom));max-width:760px;width:100%;margin:0 auto}
 .lgd-title{font:800 24px/1.15 'Inter',sans-serif;letter-spacing:-.02em;color:var(--text)}
 .lgd-meta{font:500 14px 'Inter',sans-serif;color:var(--text-dim);margin-top:4px}
@@ -2716,7 +2716,7 @@ body.lp-open > :not(#lpSheet):not(script){display:none!important}
 body:not(.hq-loaded) .lg-switch,body:not(.hq-loaded) .race-wrap{display:none!important}
 .race-wrap{display:none}
 body.lgview-race .race-wrap{display:flex}
-body.lgview-race #panel-lineups > :not(.lg-switch):not(.race-wrap):not(.tab-empty):not(.auto-off){display:none!important}
+body.lgview-race #panel-lineups > :not(.lg-switch):not(.race-wrap):not(.tab-empty):not(.auto-off):not(.my-po){display:none!important}
 .race-wrap{flex-direction:column;gap:10px;max-width:1100px;margin:8px auto 0;padding:0 24px 16px}
 .race-status{display:flex;align-items:center;gap:10px;justify-content:space-between;font:500 12.5px 'Inter',sans-serif;color:var(--text-dim)}
 .race-rerun{flex-shrink:0;min-height:34px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--text);font:700 12.5px 'Inter',sans-serif;cursor:pointer}
@@ -2890,7 +2890,7 @@ body.lgview-race #panel-lineups > :not(.lg-switch):not(.race-wrap):not(.tab-empt
 #hq .lg-sheet,#hq .ps-sheet{background:radial-gradient(800px 420px at 50% -240px,rgba(124,92,255,.2),transparent 70%),var(--bg)}
 #hq .lg-head,#hq .ps-head{border-bottom:1px solid rgba(255,255,255,.06)}
 #hq .lg-back{color:var(--info2);font-weight:700}
-#hq .lg-open,#hq .ps-close{background:var(--surface);border:1px solid var(--line);border-radius:12px;font-weight:600}
+#hq a.lg-open,#hq .ps-close{background:var(--surface);border:1px solid var(--line);border-radius:12px;font-weight:600}
 #hq .lgd-title{font-size:28px;font-weight:800;letter-spacing:-.035em}
 #hq .lgd-meta{font-weight:500}
 #hq .lgd-score{background:var(--grad-soft),var(--surface);border:1px solid rgba(139,123,255,.25);border-radius:var(--radius);padding:14px 18px}
@@ -2990,6 +2990,76 @@ body.lgview-race #panel-lineups > :not(.lg-switch):not(.race-wrap):not(.tab-empt
 .auto-off span{flex:1;min-width:0}
 .auto-off button{flex-shrink:0;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--text);font:700 12.5px 'Inter',sans-serif;cursor:pointer}
 @media (max-width:760px){.auto-off{margin-left:14px;margin-right:14px}}
+/* ---- Your playoffs, playoff chips, played-already row, phone race cards ---- */
+.auto-off .mn-btns{display:flex;gap:6px;flex:0 0 auto}
+.auto-off button{min-height:44px}
+.my-po{max-width:1100px;margin:10px auto 0}
+.my-po[hidden]{display:none!important}
+.mp-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius,16px);padding:0 14px 10px}
+.mp-card>summary{list-style:none;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-height:44px;padding:12px 0 10px}
+.mp-card>summary::-webkit-details-marker{display:none}
+.mp-card:not([open]){padding-bottom:0}
+.mp-title{font:800 16px 'Inter',sans-serif;color:var(--text)}
+.mp-head{font:600 13px/1.35 'Inter',sans-serif;color:var(--text-dim)}
+.mp-tabs{display:flex;gap:4px;padding:4px;background:var(--surface2,var(--bg));border-radius:12px;margin:0 0 8px}
+.mp-tabs button{flex:1 1 0;min-width:0;min-height:44px;border:none;border-radius:9px;background:transparent;color:var(--text-dim);font:700 13px 'Inter',sans-serif;cursor:pointer;white-space:nowrap;padding:0 2px}
+.mp-tabs button span{font-weight:600;opacity:.75}
+.mp-tabs button.on{background:var(--surface);color:var(--text);box-shadow:inset 0 0 0 1px var(--line-strong,var(--line))}
+.mp-note{font:500 12px/1.4 'Inter',sans-serif;color:var(--text-dim);margin:0 0 6px}
+.mp-list{display:flex;flex-direction:column}
+.mp-row{display:flex;align-items:center;gap:10px;min-height:56px;padding:6px 2px;border-top:1px solid var(--line);color:var(--text);text-decoration:none;-webkit-tap-highlight-color:transparent}
+.mp-row:active{background:var(--surface2)}
+.mp-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mp-name{font:700 15px 'Inter',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-sub{font:500 12.5px 'Inter',sans-serif;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-row .rt{flex-shrink:0}
+.mp-go{flex-shrink:0;color:var(--text-dim);font-size:15px}
+.po-chips{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0 8px;scroll-padding:0 14px}
+.po-chips::-webkit-scrollbar{display:none}
+.po-chips button{flex:0 0 auto;min-height:44px;padding:0 15px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text-dim);font:700 13.5px 'Inter',sans-serif;white-space:nowrap;cursor:pointer}
+.po-chips button.on{background:var(--grad-soft,var(--surface2));color:var(--text);border-color:rgba(139,123,255,.5)}
+.po-chips button span{font-weight:600;opacity:.75;margin-left:2px}
+.po-only{display:block;width:100%;min-height:44px;margin:0 0 8px;border:1px dashed var(--line-strong,var(--line));border-radius:12px;background:transparent;color:var(--info2,var(--accent));font:700 13.5px 'Inter',sans-serif;cursor:pointer}
+.lg-more-filters>summary{list-style:none;display:flex;align-items:center;min-height:44px;font:700 13px 'Inter',sans-serif;color:var(--text-dim);cursor:pointer}
+.lg-more-filters>summary::-webkit-details-marker{display:none}
+.lg-more-filters>summary::after{content:'▾';margin-left:6px;font-size:11px}
+.lg-more-filters[open]>summary::after{content:'▴'}
+.lgd-played{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--surface)}
+.lgd-played>summary{list-style:none;display:flex;flex-direction:column;justify-content:center;gap:1px;min-height:52px;padding:6px 22px 6px 0;position:relative;cursor:pointer;font:700 14px 'Inter',sans-serif;color:var(--text)}
+.lgd-played>summary::-webkit-details-marker{display:none}
+.lgd-played>summary::after{content:'▾';position:absolute;right:2px;top:50%;transform:translateY(-50%);color:var(--text-dim);font-size:12px}
+.lgd-played[open]>summary::after{content:'▴'}
+.lgd-played-pts{font-weight:600;color:var(--text-dim);font-size:12.5px}
+.lgd-played[open]{padding-bottom:8px}
+.po-toggle{display:flex;align-items:center;gap:12px;min-height:44px;font:600 14px/1.4 'Inter',sans-serif;color:var(--text);cursor:pointer}
+.po-toggle input{width:22px;height:22px;flex-shrink:0;accent-color:var(--accent)}
+.race-sortrow{display:none;align-items:center;gap:8px;margin:0 0 8px;font:600 12px 'Inter',sans-serif;color:var(--text-dim)}
+.race-sortrow select{flex:1;min-width:0;min-height:44px;font:600 15px 'Inter',sans-serif!important;padding:0 8px}
+.race-sortrow button{flex-shrink:0;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font-size:14px;cursor:pointer}
+.race-cards{display:none;flex-direction:column;gap:8px}
+.rc-card{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;font:inherit;color:var(--text);background:var(--surface2,var(--surface));border:1px solid var(--line);border-radius:14px;padding:11px 12px;cursor:pointer}
+.rc-top{display:flex;align-items:baseline;gap:8px;min-width:0}
+.rc-name{flex:1;min-width:0;font:700 15px 'Inter',sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-place{flex-shrink:0;font:500 12.5px 'Inter',sans-serif;color:var(--text-dim)}
+.rc-place b{color:var(--text)}
+.rc-opp{font:500 12.5px 'Inter',sans-serif;color:var(--text-dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.rc-nums>span{display:flex;flex-direction:column;min-width:0}
+.rc-nums small{font:600 11px 'Inter',sans-serif;color:var(--text-dim)}
+.rc-nums b{font:800 17px 'Inter',sans-serif;font-variant-numeric:tabular-nums}
+.rc-nums em{font:600 11.5px 'Inter',sans-serif;font-style:normal;color:var(--text-dim)}
+.rc-nums i{font-style:normal}
+.rc-tags{display:flex;flex-wrap:wrap;gap:4px}
+@media (max-width:760px){
+  .my-po{margin-left:14px;margin-right:14px}
+  .auto-off{flex-wrap:wrap}
+  .auto-off .mn-btns{width:100%}
+  .auto-off .mn-btns button{flex:1}
+  .lg-filters .po-chips{margin:0 -14px;padding-left:14px;padding-right:14px}
+  .race-sortrow{display:flex}
+  .race-cards{display:flex}
+  .race-scroll,.race-wide-only{display:none}
+}
 .ps-locked button{flex-shrink:0;min-height:34px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--text);font:700 12.5px 'Inter',sans-serif;cursor:pointer}
 /* ---- Game Day: clinch card, bye race, compact rooting guide ---- */
 .gd-race{display:flex;flex-direction:column;gap:10px;max-width:1100px;margin:10px auto 0;padding:0 24px}
@@ -3379,7 +3449,9 @@ body.lgview-race #panel-lineups > :not(.lg-switch):not(.race-wrap):not(.tab-empt
 <main class="hq-panels">
   <section class="hq-panel" id="panel-lineups" role="tabpanel"><div class="tab-empty">Load your Sleeper leagues above to see your lineups.</div>
     <div class="lg-switch" id="lgSwitch" role="tablist" aria-label="Leagues view"><button type="button" data-lgview="leagues" class="on">My leagues</button><button type="button" data-lgview="race">🏁 Playoff race</button></div>
+    <div class="auto-off" id="missedNote" hidden></div>
     <div class="auto-off" id="autoOffNote" hidden></div>
+    <div class="my-po" id="myPlayoffs" hidden></div>
     <div class="race-wrap" id="raceWrap">
       <div class="race-status" id="raceStatus"></div><div class="race-prog"><i id="raceBar"></i></div>
       <div class="race-card" id="raceClinch"></div>
@@ -3388,8 +3460,10 @@ body.lgview-race #panel-lineups > :not(.lg-switch):not(.race-wrap):not(.tab-empt
       <div class="race-card" id="raceScen"></div>
       <div class="race-card"><div class="race-h">Every league <span class="race-count" id="raceCount"></span></div>
         <div class="race-filters" id="raceFilters"></div>
+        <div class="race-sortrow"><label for="raceSortSel">Sort by</label><select id="raceSortSel" aria-label="Sort leagues"></select><button type="button" id="raceSortDir" aria-label="Flip sort order"></button></div>
+        <div class="race-cards" id="raceCards"></div>
         <div class="race-scroll"><table class="race-table" id="raceTable"></table></div>
-        <div class="race-sub">Tap a column to sort. Magic # = your wins plus the chasing team's losses still needed to lock the spot. Swing = your odds with a win minus with a loss.</div></div>
+        <div class="race-sub"><span class="race-wide-only">Tap a column to sort. </span> Magic # = your wins plus the chasing team's losses still needed to lock the spot. Swing = your odds with a win minus with a loss.</div></div>
       <div class="race-card" id="raceTargets"></div>
       <div class="race-card" id="racePath"></div>
       <div class="race-inj" id="raceInjuries"></div>
@@ -3460,6 +3534,11 @@ body.lgview-race #panel-lineups > :not(.lg-switch):not(.race-wrap):not(.tab-empt
         <button type="button" id="linesClearBtn" class="ghost">Clear mine</button>
         <span id="linesNote2" class="flock-note"></span>
       </div>
+    </div>
+    <div class="settings-card" id="settingsPlayoffs">
+      <div class="settings-title">🏆 Playoffs</div>
+      <div class="settings-sub">Leagues you missed the playoffs in (not in Sleeper's final bracket, or mathematically eliminated before it's out) are turned off on every load, along with leagues where you have under a 1% shot. You can turn them back on from the note on the Leagues screen; they stay on until the app loads again.</div>
+      <div id="poSettingsBody"></div>
     </div>
     <div class="settings-card" id="settingsSeasonOut">
       <div class="settings-title">🩼 Out for the season</div>
@@ -3757,6 +3836,81 @@ function defaultPayouts(buyIn) {
 }
 // Expected profit = P(1st)×1st + P(2nd)×2nd + P(3rd)×3rd − buy-in.
 function finExpected(chances, pay, buyIn) { return chances[0] * pay[0] + chances[1] * pay[1] + chances[2] * pay[2] - buyIn; }
+
+// ---------- Playoffs: is the regular season over, and where am I in Sleeper's bracket ----------
+// The regular season is over once every regular-season week is in the standings:
+// wins + losses + ties = playoff_week_start − 1 (twice that with a median game every week).
+// Before that, Sleeper's bracket is only a guess.
+function regSeasonGames(settings) {
+  const s = settings || {};
+  const weeks = Math.max(1, (Number(s.playoff_week_start) || 15) - 1);
+  return weeks * (Number(s.league_average_match) === 1 ? 2 : 1);
+}
+function regSeasonOver(settings, rec) {
+  const r = rec || {};
+  return (+r.wins || 0) + (+r.losses || 0) + (+r.ties || 0) >= regSeasonGames(settings);
+}
+// Seed = place in the standings: wins, then points for.
+function standingsSeed(rosters, rid) {
+  const pf = x => (+x.fpts || 0) + (+x.fpts_decimal || 0) / 100;
+  const order = (rosters || []).slice().sort((a, b) => {
+    const x = a.settings || {}, y = b.settings || {};
+    return ((+y.wins || 0) - (+x.wins || 0)) || (pf(y) - pf(x));
+  });
+  const i = order.findIndex(r => Number(r.roster_id) === Number(rid));
+  return i < 0 ? null : i + 1;
+}
+// Where a roster sits in Sleeper's /winners_bracket (games {r, m, t1, t2, t1_from, t2_from, w, l, p}).
+//   bye     = placed straight into round 2 (no t1_from/t2_from for that slot), in no round-1 game
+//   playing = in a round-1 game (opp = the other roster id, null if not known yet)
+//   missed  = not in the bracket at all
+// alive = hasn't lost a bracket game yet. null = no bracket yet.
+function bracketSpot(bracket, rid) {
+  const games = (Array.isArray(bracket) ? bracket : []).filter(g => g && g.r != null);
+  if (!games.length) return null;
+  const id = Number(rid), is = t => t != null && Number(t) === id;
+  const first = Math.min(...games.map(g => +g.r));
+  const alive = !games.some(g => is(g.l));
+  const r1 = games.find(g => +g.r === first && (is(g.t1) || is(g.t2)));
+  if (r1) {
+    const opp = is(r1.t1) ? r1.t2 : r1.t1;
+    return { kind: 'playing', opp: opp == null ? null : Number(opp), alive };
+  }
+  const bye = games.some(g => +g.r === first + 1 && ((is(g.t1) && !g.t1_from) || (is(g.t2) && !g.t2_from)));
+  if (bye) return { kind: 'bye', opp: null, alive };
+  if (games.some(g => is(g.t1) || is(g.t2))) return { kind: 'playing', opp: null, alive };
+  return { kind: 'missed', opp: null, alive: false };
+}
+// Before the bracket is final, from the standings alone (exact math, ties on wins count against me):
+//   byeLocked, in (clinched, bye still open), inNoBye (clinched, no bye possible), alive, out
+function prelimPlayoffStatus(W, me, P, byes, left) {
+  if (raceEliminated(W, me, P, left)) return 'out';
+  if (byes > 0 && raceClinched(W, me, byes, left)) return 'byeLocked';
+  if (raceClinched(W, me, P, left)) return byes > 0 && !raceEliminated(W, me, byes, left) ? 'in' : 'inNoBye';
+  return 'alive';
+}
+// Playoff filter chips on the league list. s = { key, alive, final }.
+const PLAYOFF_CHIPS = ['any', 'in', 'bye', 'playing', 'alive'];
+function playoffChipMatch(s, chip) {
+  if (!chip || chip === 'any') return true;
+  if (!s) return false;
+  const k = s.key;
+  if (chip === 'in') return ['bye', 'playing', 'byeLocked', 'in', 'inNoBye'].includes(k);
+  if (chip === 'bye') return k === 'bye' || k === 'byeLocked';
+  if (chip === 'playing') return k === 'playing' || k === 'inNoBye';
+  if (chip === 'alive') return s.final ? (k === 'bye' || k === 'playing') && !!s.alive : k !== 'out' && k !== 'missed';
+  return true;
+}
+// Leagues to turn off on this load: out of the playoffs (missed the bracket, or eliminated before
+// it's final), currently on, and not switched back on since the load.
+function missedToTurnOff(statuses, selected, keepOn, enabled) {
+  if (!enabled) return [];
+  return Object.keys(statuses).filter(id => (statuses[id] === 'missed' || statuses[id] === 'out') && selected.has(id) && !(keepOn && keepOn.has(id)));
+}
+// Starters to flag as injured: only those whose NFL game hasn't kicked off (once it has, he can't be benched).
+function injuryFlagged(players, isOut, isLocked) {
+  return (players || []).filter(p => p.starting && isOut(p) && !isLocked(p));
+}
 </script>
 <script>
 // ---------- Tabs: move existing sections into their tab panels ----------
@@ -4011,8 +4165,13 @@ function availabilityLabel(name) {
 function isForcedOut(name) {
   return byeNames.has(normalizeFantasyName(name)) || ['Out', 'Doubtful'].includes(injuryStatus(name));
 }
+// Injured / bye starters worth flagging: once a player's game has kicked off he can't be benched,
+// so he never makes a league "need action".
+function flaggedOutStarters(players) {
+  return injuryFlagged(players, p => isForcedOut(p.name), p => isLockedTeam(p.team));
+}
 function injuryStarterSummary(players) {
-  return players.filter(p => p.starting && isForcedOut(p.name))
+  return flaggedOutStarters(players)
     .map(p => `${p.name} (${availabilityLabel(p.name)})`).join(', ');
 }
 function setInjuryDesignation(name, status) {
@@ -4650,6 +4809,7 @@ loadBtn.addEventListener('click', async () => {
 
     await Promise.all(allLeagues.map(loadLeagueState));
     waiverCheckedAt = Date.now(); waiverLastDiff = null;
+    try { applyMissedAutoOff(); } catch (e) { console.warn('auto turn-off', e); }
 
     setStatus('');
     renderBoard();
@@ -4735,6 +4895,9 @@ leagueCheckGrid.addEventListener('change', (e) => {
   if (!cb) return;
   const id = cb.dataset.league;
   if (cb.checked) selectedLeagueIds.add(id); else selectedLeagueIds.delete(id);
+  // Turning an out-of-the-playoffs league back on keeps it on until the next load.
+  if (cb.checked && missedAutoOff.has(id)) { missedAutoOff.delete(id); missedKeepOn.add(id); if (typeof renderMissedNote === 'function') { missedOffJust = missedOffJust.filter(x => x !== id); renderMissedNote(); } }
+  if (!cb.checked) missedKeepOn.delete(id);
   // Switching a long-shot league back on yourself keeps it on; switching it off forgets that.
   if (typeof keepOnSet === 'function') {
     const keep = keepOnSet();
@@ -4744,12 +4907,16 @@ leagueCheckGrid.addEventListener('change', (e) => {
   saveOffLeagues(); afterLeagueSelectionChange();
 });
 const OFF_LEAGUES_KEY = 'fantasy-hq-off-leagues-v1';
+let missedAutoOff = new Set();     // turned off on this load because you're out of the playoffs
+let missedKeepOn = new Set();      // switched back on since this load
 function loadOffLeagues() {
   try { return new Set(JSON.parse(localStorage.getItem(OFF_LEAGUES_KEY) || '[]')); } catch (e) { return new Set(); }
 }
 function saveOffLeagues() {
   // Remember the leagues you turned OFF, so new leagues still show up by default.
-  const off = allLeagues.map(l => l.league_id).filter(id => !selectedLeagueIds.has(id));
+  // Leagues the app turned off because you're out of the playoffs aren't saved as off: they're
+  // checked again (and turned off again) on every load.
+  const off = allLeagues.map(l => l.league_id).filter(id => !selectedLeagueIds.has(id) && !missedAutoOff.has(id));
   try { localStorage.setItem(OFF_LEAGUES_KEY, JSON.stringify(off)); } catch (e) {}
 }
 function afterLeagueSelectionChange() {
@@ -4760,6 +4927,8 @@ function afterLeagueSelectionChange() {
 }
 document.getElementById('lpAll').addEventListener('click', () => {
   selectedLeagueIds = new Set(allLeagues.map(l => l.league_id));
+  missedAutoOff.forEach(id => missedKeepOn.add(id)); missedAutoOff = new Set();
+  if (typeof renderMissedNote === 'function') { missedOffJust = []; renderMissedNote(); }
   buildCheckboxes(); saveOffLeagues(); afterLeagueSelectionChange();
 });
 document.getElementById('lpNone').addEventListener('click', () => {
@@ -4770,11 +4939,15 @@ document.getElementById('lpNone').addEventListener('click', () => {
 async function loadLeagueState(league) {
   try {
     const week = weekSelect.value;
-    const [rosters, users, matchups, transactions] = await Promise.all([
+    // Sleeper's playoff bracket, once the last regular-season week is here (used only after the season is over).
+    const regEnd = Math.max(1, (Number((league.settings || {}).playoff_week_start) || 15) - 1);
+    const wantBracket = Number(week) >= regEnd;
+    const [rosters, users, matchups, transactions, bracket] = await Promise.all([
       fetch(`${API}/league/${league.league_id}/rosters`).then(r => r.ok ? r.json() : []),
       fetch(`${API}/league/${league.league_id}/users`).then(r => r.ok ? r.json() : []),
       fetch(`${API}/league/${league.league_id}/matchups/${week}`).then(r => r.ok ? r.json() : []),
-      fetch(`${API}/league/${league.league_id}/transactions/${week}`).then(r => r.ok ? r.json() : []).catch(() => [])
+      fetch(`${API}/league/${league.league_id}/transactions/${week}`).then(r => r.ok ? r.json() : []).catch(() => []),
+      wantBracket ? fetch(`${API}/league/${league.league_id}/winners_bracket`).then(r => r.ok ? r.json() : null).catch(() => null) : null
     ]);
     const rosteredIds = new Set();
     (rosters || []).forEach(r => [r.players, r.reserve, r.taxi].forEach(arr => (arr || []).forEach(id => rosteredIds.add(String(id)))));
@@ -4868,7 +5041,7 @@ async function loadLeagueState(league) {
       .filter(t => (t.type === 'waiver' || t.type === 'free_agent') && (t.roster_ids || []).includes(myRoster.roster_id));
     const myTrades = { [Number(week)]: (Array.isArray(transactions) ? transactions : [])
       .filter(t => t.type === 'trade' && t.status === 'complete' && (t.roster_ids || []).includes(myRoster.roster_id)) };
-    leagueState[league.league_id] = { mByWeek: Array.isArray(matchups) ? { [Number(week)]: matchups } : {}, myTrades, league, allRosters: rosters || [], userMap, players, slots, starterSlots, doneFlag: false, sortByEnv: false, hasEnv, opponent, myPoints, matchupOpen: false, wins, losses, ties, rosteredIds, myRosterId: myRoster.roster_id, myTransactions };
+    leagueState[league.league_id] = { mByWeek: Array.isArray(matchups) ? { [Number(week)]: matchups } : {}, myTrades, league, allRosters: rosters || [], userMap, players, slots, starterSlots, doneFlag: false, sortByEnv: false, hasEnv, opponent, myPoints, matchupOpen: false, wins, losses, ties, rosteredIds, myRosterId: myRoster.roster_id, myTransactions, bracket: Array.isArray(bracket) ? bracket : null };
   } catch (err) {
     console.error('Failed loading', league.league_id, err);
     leagueState[league.league_id] = { league, players: [], starterSlots: 0, doneFlag: false, error: true, wins:0, losses:0, ties:0 };
@@ -4918,7 +5091,7 @@ function computeLeagueActionReasons(lid) {
   const empty = emptySlotInfo(state);
   if (empty) reasons.push({ kind: 'empty', icon: '⛔', label: 'EMPTY',
     text: `Empty ${empty.labels.map(sl => sl.replace(/_/g, ' ')).join(', ')} spot${empty.labels.length > 1 ? 's' : ''} → ${empty.fill ? `start ${empty.fill.name}` : 'no bench player fits, check Waivers'}` });
-  const out = players.filter(p => p.starting && isForcedOut(p.name));
+  const out = flaggedOutStarters(players);
   const pairOut = {}, usedIn = {};
   edges.forEach(e => { if (pairOut[e.starter.id] || usedIn[e.bench.id]) return; pairOut[e.starter.id] = e; usedIn[e.bench.id] = true; });
   out.forEach(p => {
@@ -5064,7 +5237,7 @@ function updateLeagueCheckboxWarnings() {
     const needsFix = leagueNeedsFix(cb.dataset.league);
     const state = leagueState[cb.dataset.league];
     const availabilityNames = state && state.players
-      ? state.players.filter(p => p.starting && isForcedOut(p.name)).map(p => p.name)
+      ? flaggedOutStarters(state.players).map(p => p.name)
       : [];
 
     label.classList.toggle('league-needs-fix', needsFix);
@@ -5178,6 +5351,7 @@ function activeTab() {
 function renderActiveTab() {
   const tab = activeTab();
   if (tab === 'lineups') {
+    renderMyPlayoffs();
     if (document.body.classList.contains('lgview-race')) { renderRace(); return; }
     renderRecordChart();
     renderPlayoffPicture();
@@ -5201,6 +5375,7 @@ function renderActiveTab() {
   } else if (tab === 'settings') {
     renderInjuryDesignations();
     renderSeasonOut();
+    renderPlayoffSettings();
   }
 }
 // Draw the tab right after it appears, so the switch itself feels instant.
@@ -5224,6 +5399,8 @@ function refreshLeague(lid) {
   renderLeagueDetail();
   if (typeof renderPlayerSheet === 'function') { psInvalidate(); renderPlayerSheet(); }
 }
+let lgMoreFiltersOpen = false;
+document.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('.lg-more-filters')) lgMoreFiltersOpen = e.target.open; }, true);
 function renderLineupsBoard() {
   const selected = allLeagues.filter(l => selectedLeagueIds.has(l.league_id));
   renderBoardFilter(selected);
@@ -5231,10 +5408,13 @@ function renderLineupsBoard() {
   const lf = document.getElementById('lgFilters');
   const haveRace = selected.some(l => leagueState[l.league_id] && leagueState[l.league_id].race);
   if (lf) {
-    lf.style.display = currentUser && (haveRace || raceFiltersOn()) ? '' : 'none';
-    lf.innerHTML = `<div class="race-filters">${raceFiltersHtml()}</div>${raceFiltersOn() ? '<button type="button" class="lg-filters-clear" id="lgFiltersClear">Clear filters</button>' : ''}`;
+    const chips = typeof poChipsHtml === 'function' ? poChipsHtml(selected) : '';
+    lf.style.display = currentUser && (chips || haveRace || raceFiltersOn()) ? '' : 'none';
+    // Playoff chips in one scrollable row; the odds filters fold away under "More filters".
+    lf.innerHTML = chips + ((haveRace || raceFiltersOn()) ? `<details class="lg-more-filters"${raceFiltersOn() || lgMoreFiltersOpen ? ' open' : ''}><summary>More filters${raceFiltersOn() ? ' · on' : ''}</summary><div class="race-filters">${raceFiltersHtml()}</div>${raceFiltersOn() ? '<button type="button" class="lg-filters-clear" id="lgFiltersClear">Clear filters</button>' : ''}</details>` : '');
   }
   const visible = selected.filter(l => {
+    if (typeof poChipFilter === 'function' && !poChipFilter(l)) return false;
     if (raceFiltersOn()) {
       const r = leagueState[l.league_id] && leagueState[l.league_id].race;
       if (!r || !raceFilterRow({ lg: l, r })) return false;
@@ -5247,7 +5427,7 @@ function renderLineupsBoard() {
   if (!visible.length) {
     emptyState.style.display = 'block';
     emptyState.textContent = !selected.length ? 'All your leagues are turned off. Tap the Leagues button to turn some back on.'
-      : raceFiltersOn() ? 'No leagues match these filters.'
+      : raceFiltersOn() || (typeof poChip !== 'undefined' && poChip !== 'any') ? 'No leagues match these filters.'
       : boardFilter === 'action' ? '✓ Nothing needs action in your selected leagues.'
       : 'No leagues match this filter.';
   } else {
@@ -7718,9 +7898,10 @@ window.addEventListener('popstate', () => { if (!lgSheet.hidden && !(history.sta
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !lgSheet.hidden && document.getElementById('psSheet').hidden) closeLeague(); });
 
 function playerRowHtml(p, lid, swapOut, swapIn, capReached) {
-  const out = isForcedOut(p.name), locked = isLockedTeam(p.team);
+  const locked = isLockedTeam(p.team), out = isForcedOut(p.name) && !locked;
   const status = availabilityLabel(p.name);
-  const badge = status === 'Healthy' ? '' : `<span class="pr-badge ${out ? 'bad' : 'warn'}">${escapeHtml(status === 'Questionable' ? 'Q' : status.toUpperCase())}</span>`;
+  // No injury badge once his game has started: nothing can be done about it.
+  const badge = status === 'Healthy' || locked ? '' : `<span class="pr-badge ${out ? 'bad' : 'warn'}">${escapeHtml(status === 'Questionable' ? 'Q' : status.toUpperCase())}</span>`;
   const sOut = p.starting ? swapOut[p.id] : null, sIn = !p.starting ? swapIn[p.id] : null;
   const hint = sOut ? `<span class="pr-hint bad">↓ Sit · start ${escapeHtml(sOut.bench.name)}${sOut.forcedOut ? '' : ` (+${sOut.diff})`}</span>`
     : sIn ? `<span class="pr-hint good">↑ Start over ${escapeHtml(sIn.starter.name)}</span>` : '';
@@ -7741,6 +7922,11 @@ function playerRowHtml(p, lid, swapOut, swapIn, capReached) {
   </div>`;
 }
 
+const lgPlayedOpen = new Set();
+document.addEventListener('toggle', e => {
+  const d = e.target; if (!d.matches || !d.matches('[data-played-lid]')) return;
+  if (d.open) lgPlayedOpen.add(d.dataset.playedLid); else lgPlayedOpen.delete(d.dataset.playedLid);
+}, true);
 function renderLeagueDetail() {
   if (!lgOpenId || lgSheet.hidden) return;
   const lid = lgOpenId, st = leagueState[lid], lg = allLeagues.find(l => l.league_id === lid);
@@ -7783,11 +7969,17 @@ function renderLeagueDetail() {
     : `<div class="lgd-ok">${st.doneFlag && anyFix ? '✓ Marked done' : '✓ Lineup looks good'}</div>`;
 
   const changed = st.players.some(p => p.starting !== p.wasStarting);
-  const starters = st.players.filter(p => p.starting).sort(byPos);
-  const bench = st.players.filter(p => !p.starting).sort(byPos);
+  // Players whose NFL game has kicked off can't be changed: they go in a folded row at the bottom.
+  const allStarters = st.players.filter(p => p.starting);
+  const played = st.players.filter(p => isLockedTeam(p.team)).sort((a, b) => Number(b.starting) - Number(a.starting) || byPos(a, b));
+  const starters = allStarters.filter(p => !isLockedTeam(p.team)).sort(byPos);
+  const bench = st.players.filter(p => !p.starting && !isLockedTeam(p.team)).sort(byPos);
+  const playedPts = played.filter(p => p.starting).reduce((t, p) => t + (+p.points || 0), 0);
+  const playedBox = played.length ? `<details class="lgd-played"${lgPlayedOpen.has(lid) ? ' open' : ''} data-played-lid="${lid}"><summary><span>Already played or playing (${played.length})</span><span class="lgd-played-pts">${playedPts.toFixed(1)} pts from starters</span></summary>
+      ${played.map(p => playerRowHtml(p, lid, swapOut, swapIn, capReached)).join('')}</details>` : '';
   const oppRows = opp ? (opp.players || []).slice().sort(byPos).map(p => `
     <div class="pr opp"><span class="pos-tag" data-pos="${escapeHtml(p.pos)}">${escapeHtml(p.pos)}</span>
-      <div class="pr-main"><div class="pr-name">${escapeHtml(p.name)} ${isForcedOut(p.name) ? `<span class="pr-badge bad">${escapeHtml(availabilityLabel(p.name).toUpperCase())}</span>` : ''}</div>
+      <div class="pr-main"><div class="pr-name">${escapeHtml(p.name)} ${isForcedOut(p.name) && !isLockedTeam(p.team) ? `<span class="pr-badge bad">${escapeHtml(availabilityLabel(p.name).toUpperCase())}</span>` : ''}</div>
       <div class="pr-meta">${escapeHtml(p.team)}${p.points ? ` · <b>${p.points.toFixed(1)} pts</b>` : ''}</div></div></div>`).join('') : '';
 
   lgBody.innerHTML = `
@@ -7804,10 +7996,11 @@ function renderLeagueDetail() {
     ${opp ? `<div class="lgd-score"><div><span>You</span><b>${(+st.myPoints || 0).toFixed(1)}</b></div><i>–</i><div><span>${escapeHtml(opp.teamName)}</span><b>${(+opp.totalPoints || 0).toFixed(1)}</b></div></div>` : ''}
     ${fixBox}
     <div class="lgd-cap" id="lgCap" hidden></div>
-    <div class="lgd-sec"><span>Starters ${startingCount}/${slots.length}</span>${changed ? `<button type="button" class="lgd-link" data-reset-league="${lid}">Undo changes</button>` : ''}</div>
+    <div class="lgd-sec"><span>${played.length ? `Starters left to play (${starters.length} of ${allStarters.length})` : `Starters ${startingCount}/${slots.length}`}</span>${changed ? `<button type="button" class="lgd-link" data-reset-league="${lid}">Undo changes</button>` : ''}</div>
     ${starters.map(p => playerRowHtml(p, lid, swapOut, swapIn, capReached)).join('')}
     <div class="lgd-sec"><span>Bench</span></div>
-    ${bench.map(p => playerRowHtml(p, lid, swapOut, swapIn, capReached)).join('') || '<div class="ps-empty">Nobody on the bench.</div>'}
+    ${bench.map(p => playerRowHtml(p, lid, swapOut, swapIn, capReached)).join('') || `<div class="ps-empty">${played.some(p => !p.starting) ? 'The rest of your bench has already played.' : 'Nobody on the bench.'}</div>`}
+    ${playedBox}
     ${opp ? `<details class="lgd-opp"><summary>⚔ ${escapeHtml(opp.teamName)}'s lineup</summary>${oppRows}</details>` : ''}
     <div class="lgd-tools">
       <button type="button" class="done-toggle lgd-btn${st.doneFlag ? ' active' : ''}" data-league="${lid}">${st.doneFlag ? '✓ Marked done' : 'Mark done'}</button>
@@ -8126,7 +8319,7 @@ function renderRoster(lid) {
   }
 
   function rowHtml(p) {
-    const forcedOut = isForcedOut(p.name);
+    const forcedOut = isForcedOut(p.name) && !isLockedTeam(p.team);
     const sOut = p.starting ? swapOut[p.id] : null, sIn = !p.starting ? swapIn[p.id] : null;
     const rowClass = (sOut ? 'swap-out ' : '') + (sIn ? 'swap-in ' : '') + (forcedOut ? 'player-out' : (benchEdgeIds.has(p.id) ? 'line-bench-edge' : (starterLowIds.has(p.id) ? 'line-starter-low' : '')));
     const swapBadge = sOut
@@ -8575,10 +8768,14 @@ function keepOnSet() { try { return new Set(JSON.parse(localStorage.getItem(KEEP
 function saveKeepOn(set) { try { localStorage.setItem(KEEP_ON_KEY, JSON.stringify([...set])); } catch (_) {} }
 function isLongShot(id) { const r = (leagueState[id] || {}).race; return !!(r && !r.cert.clinched && r.po < AUTO_OFF_PCT); }
 function autoDeselectLongShots() {
+  if (typeof autoOutOn !== 'undefined' && !autoOutOn) return;
   const keep = keepOnSet(), now = [];
   allLeagues.forEach(lg => {
     const id = lg.league_id;
-    if (keep.has(id) || !selectedLeagueIds.has(id) || !isLongShot(id)) return;
+    if (keep.has(id) || missedKeepOn.has(id) || !selectedLeagueIds.has(id) || !isLongShot(id)) return;
+    // Finished seasons are handled by the playoff bracket instead.
+    const ps = typeof playoffStatusFor === 'function' ? playoffStatusFor(lg) : null;
+    if (ps && (ps.final || ps.over)) return;
     selectedLeagueIds.delete(id); now.push(id);
   });
   if (!now.length) return;
@@ -8607,6 +8804,7 @@ document.addEventListener('click', e => {
 });
 function raceAfterRun() {
   autoDeselectLongShots();
+  if (typeof renderMyPlayoffs === 'function' && activeTab() === 'lineups') renderMyPlayoffs();
   if (typeof psInvalidate === 'function') { psInvalidate(); renderPlayerSheet(); }   // bye-locked leagues drop out of search
   const tab = activeTab();
   if (tab === 'lineups' || tab === 'gameday') renderActiveTab();
@@ -8685,6 +8883,7 @@ function setLeaguesView(v) {
   document.body.classList.toggle('lgview-race', v === 'race');
   document.querySelectorAll('#lgSwitch [data-lgview]').forEach(b => b.classList.toggle('on', b.dataset.lgview === v));
   try { localStorage.setItem(LGVIEW_KEY, v); } catch (_) {}
+  if (typeof renderMyPlayoffs === 'function') renderMyPlayoffs();
   if (v === 'race') renderRace(); else if (currentUser) renderLineupsBoard();
 }
 function raceTags(r) {
@@ -8827,6 +9026,19 @@ function renderRace() {
       <td class="pct"><b>${r.byeCert && r.byeCert.clinched ? '✓' : pctTxt(r.bye)}</b></td><td class="pos">${pctTxt(r.byeWin)}</td><td class="neg">${pctTxt(r.byeLoss)}</td><td>${swingTxt(r.byeWin, r.byeLoss)}</td><td>${magic(r.magicBye, r.byeCert)}</td>
       <td class="tags">${tagsHtml(r)}</td>
     </tr>`; }).join('')}</tbody>`;
+  // Phones: the same leagues as one-column cards, sorted with a menu instead of column headers.
+  const sortNames = { name: 'League', place: 'Place', rec: 'Record', opp: 'Opponent', po: 'Playoff odds', poWin: 'Playoffs if you win', poLoss: 'Playoffs if you lose', poSwing: 'Playoff swing', poMagic: 'Magic #', bye: 'Bye odds', byeWin: 'Bye if you win', byeLoss: 'Bye if you lose', byeSwing: 'Bye swing', byeMagic: 'Bye magic #', status: 'Status' };
+  document.getElementById('raceSortSel').innerHTML = RACE_COLS.map(([k]) => `<option value="${k}"${k === raceSort.key ? ' selected' : ''}>${sortNames[k] || k}</option>`).join('');
+  document.getElementById('raceSortDir').textContent = raceSort.dir > 0 ? '▲' : '▼';
+  document.getElementById('raceCards').innerHTML = shown.map(x => { const r = x.r; return `
+    <button type="button" class="rc-card" data-open-league="${x.lg.league_id}">
+      <span class="rc-top"><span class="rc-name">${escapeHtml(x.lg.name)}</span><span class="rc-place"><b>${ordinal(r.place)}</b>/${r.n} · ${r.record.w}-${r.record.l}${r.record.t ? '-' + r.record.t : ''}</span></span>
+      ${r.oppName ? `<span class="rc-opp">vs ${escapeHtml(r.oppName)}</span>` : ''}
+      <span class="rc-nums"><span><small>Playoffs</small><b>${r.cert.clinched ? '✓' : pctTxt(r.po)}</b>${r.poWin != null && !r.cert.clinched && !r.cert.out ? `<em><i class="pos">${pctTxt(r.poWin)}</i>/<i class="neg">${pctTxt(r.poLoss)}</i></em>` : ''}</span>
+        ${r.bye != null ? `<span><small>Bye</small><b>${r.byeCert && r.byeCert.clinched ? '✓' : pctTxt(r.bye)}</b>${r.byeWin != null && r.byeCert && !r.byeCert.clinched && !r.byeCert.out ? `<em><i class="pos">${pctTxt(r.byeWin)}</i>/<i class="neg">${pctTxt(r.byeLoss)}</i></em>` : ''}</span>` : ''}
+        <span><small>Magic #</small><b>${magic(r.magic, r.cert)}</b></span></span>
+      ${raceTags(r).length ? `<span class="rc-tags">${tagsHtml(r)}</span>` : ''}
+    </button>`; }).join('') || '<div class="cw-none">No leagues match these filters.</div>';
   // Bye targets
   const tgt = (t, r) => {
     if (t == null) return '<span class="dim">out of reach</span>';
@@ -8850,6 +9062,11 @@ document.addEventListener('toggle', e => {
   if (d.open) racePathOpen.add(d.dataset.pathLid); else racePathOpen.delete(d.dataset.pathLid);
 }, true);
 document.addEventListener('change', e => {
+  if (e.target.id === 'raceSortSel') {
+    raceSort = { key: e.target.value, dir: 1 };
+    try { localStorage.setItem(RACE_SORT_KEY, JSON.stringify(raceSort)); } catch (_) {}
+    renderRace(); return;
+  }
   const s = e.target.closest('[data-race-filter]'); if (!s) return;
   raceFilters[s.dataset.raceFilter] = s.value;
   try { localStorage.setItem(RACE_FILTER_KEY, JSON.stringify(raceFilters)); } catch (_) {}
@@ -8864,6 +9081,11 @@ document.addEventListener('click', e => {
     raceFilters = { place: 'all', status: 'all', po: 'all', bye: 'all' };
     try { localStorage.setItem(RACE_FILTER_KEY, JSON.stringify(raceFilters)); } catch (_) {}
     renderLineupsBoard(); return;
+  }
+  if (e.target.closest('#raceSortDir')) {
+    raceSort = { key: raceSort.key, dir: -raceSort.dir };
+    try { localStorage.setItem(RACE_SORT_KEY, JSON.stringify(raceSort)); } catch (_) {}
+    renderRace(); return;
   }
   const th = e.target.closest('[data-race-sort]');
   if (th) {
@@ -8974,6 +9196,185 @@ document.addEventListener('click', e => {
   }
 });
 document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'soInput') document.getElementById('soAdd').click(); });
+// ================= YOUR PLAYOFFS =================
+// Once a league's regular season is over (every week in the standings), Sleeper's winners bracket
+// says whether you have a bye, play in round 1 (and whom), or missed. Before that the standings
+// give Bye locked / In / Alive / Out with the exact clinch math.
+const AUTO_OUT_KEY = 'fantasy-hq-auto-off-out-v1', PO_TAB_KEY = 'fantasy-hq-po-tab-v1', PO_OPEN_KEY = 'fantasy-hq-po-open-v1', PO_CHIP_KEY = 'fantasy-hq-po-chip-v1';
+let autoOutOn = true;
+try { autoOutOn = localStorage.getItem(AUTO_OUT_KEY) !== '0'; } catch (_) {}
+let poTab = null, poChip = 'any', poOpen = true;
+try { poTab = localStorage.getItem(PO_TAB_KEY); } catch (_) {}
+try { const c = localStorage.getItem(PO_CHIP_KEY); if (PLAYOFF_CHIPS.includes(c)) poChip = c; } catch (_) {}
+try { poOpen = localStorage.getItem(PO_OPEN_KEY) !== '0'; } catch (_) {}
+let missedOffJust = [];
+
+function playoffStatusFor(lg) {
+  const st = leagueState[lg.league_id];
+  if (!st || !st.allRosters || !st.allRosters.length || st.noRoster || st.error) return null;
+  const rules = raceRules(lg);
+  const me = st.allRosters.findIndex(r => r.roster_id === st.myRosterId);
+  if (me < 0) return null;
+  const my = st.allRosters[me].settings || {};
+  const over = regSeasonOver(lg.settings, my);
+  const seed = standingsSeed(st.allRosters, st.myRosterId);
+  const base = { over, seed, week: rules.regEnd + 1, n: st.allRosters.length, record: { w: +my.wins || 0, l: +my.losses || 0, t: +my.ties || 0 } };
+  const spot = over ? bracketSpot(st.bracket, st.myRosterId) : null;
+  if (spot) {
+    const oppR = spot.opp != null ? st.allRosters.find(r => r.roster_id === spot.opp) : null;
+    return { ...base, final: true, key: spot.kind, alive: spot.alive, oppName: oppR ? raceTeamName(st, oppR) : '' };
+  }
+  const W = st.allRosters.map(r => +((r.settings || {}).wins) || 0);
+  const left = Math.max(0, rules.regEnd - raceDoneWeeks(st, rules)) * rules.gpw;
+  const key = prelimPlayoffStatus(W, me, Math.min(rules.P, W.length), rules.byes, left);
+  return { ...base, final: false, key, alive: key !== 'out', po: st.race ? st.race.po : null };
+}
+function playoffStatuses(leagues) {
+  return (leagues || allLeagues).map(lg => ({ lg, s: playoffStatusFor(lg) })).filter(x => x.s);
+}
+const PO_KEY_LABEL = { byeLocked: 'Bye locked', in: 'In', inNoBye: 'In · no bye', alive: 'Alive', out: 'Out', bye: 'Bye', playing: 'Playing', missed: 'Missed' };
+function poStatusText(s) {
+  if (s.key === 'alive') return `Alive${s.po != null ? ' · ' + pctTxt(s.po) : ''}`;
+  return PO_KEY_LABEL[s.key] || '';
+}
+function poCommonWeek(all) {
+  const n = {}; all.forEach(x => { n[x.s.week] = (n[x.s.week] || 0) + 1; });
+  return Number(Object.keys(n).sort((a, b) => n[b] - n[a])[0]) || 15;
+}
+function poInPlayoffs() { return playoffStatuses().some(x => x.s.final || x.s.over); }
+
+// ---------- turn off leagues you're out of, on every load ----------
+function applyMissedAutoOff() {
+  missedAutoOff = new Set(); missedKeepOn = new Set(); missedOffJust = [];
+  const statuses = {};
+  playoffStatuses().forEach(({ lg, s }) => { statuses[lg.league_id] = s.key; });
+  const ids = missedToTurnOff(statuses, selectedLeagueIds, missedKeepOn, autoOutOn);
+  ids.forEach(id => { selectedLeagueIds.delete(id); missedAutoOff.add(id); });
+  missedOffJust = ids;
+  if (ids.length) buildCheckboxes();
+  renderMissedNote();
+}
+function renderMissedNote() {
+  const el = document.getElementById('missedNote');
+  if (!el) return;
+  const names = missedOffJust.map(id => (allLeagues.find(l => l.league_id === id) || {}).name).filter(Boolean);
+  el.hidden = !names.length;
+  el.innerHTML = names.length ? `<span>🚫 Turned off ${names.length} league${names.length === 1 ? '' : 's'} you're out of the playoffs in: ${names.map(escapeHtml).join(', ')}.</span>
+    <span class="mn-btns"><button type="button" data-missed-note="on">Turn back on</button><button type="button" data-missed-note="ok">OK</button></span>` : '';
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-missed-note]'); if (!b) return;
+  if (b.dataset.missedNote === 'on') {
+    missedOffJust.forEach(id => { selectedLeagueIds.add(id); missedAutoOff.delete(id); missedKeepOn.add(id); });
+    buildCheckboxes(); saveOffLeagues(); afterLeagueSelectionChange();
+  }
+  missedOffJust = [];
+  renderMissedNote();
+});
+function setAutoOutOn(on) {
+  autoOutOn = !!on;
+  try { localStorage.setItem(AUTO_OUT_KEY, autoOutOn ? '1' : '0'); } catch (_) {}
+  if (!autoOutOn) {
+    // Bring back everything the app turned off on its own.
+    missedAutoOff.forEach(id => selectedLeagueIds.add(id));
+    autoOffJust.forEach(id => selectedLeagueIds.add(id));
+    missedAutoOff = new Set(); missedOffJust = []; autoOffJust = [];
+    renderMissedNote(); renderAutoOffNote();
+    buildCheckboxes(); saveOffLeagues(); afterLeagueSelectionChange();
+  } else if (currentUser) {
+    applyMissedAutoOff(); saveOffLeagues(); afterLeagueSelectionChange(); autoDeselectLongShots();
+  }
+  renderPlayoffSettings();
+}
+function renderPlayoffSettings() {
+  const el = document.getElementById('poSettingsBody');
+  if (!el) return;
+  el.innerHTML = `<label class="po-toggle"><input type="checkbox" id="autoOutToggle"${autoOutOn ? ' checked' : ''}><span>Turn off leagues I'm out of the playoffs in, every time the app opens</span></label>`;
+}
+document.addEventListener('change', e => { if (e.target.id === 'autoOutToggle') setAutoOutOn(e.target.checked); });
+
+// ---------- "Your playoffs" card ----------
+function renderMyPlayoffs() {
+  const el = document.getElementById('myPlayoffs');
+  if (!el) return;
+  const all = playoffStatuses();
+  const race = document.body.classList.contains('lgview-race');
+  if (!currentUser || !all.length || !(race || all.some(x => x.s.final || x.s.over))) { el.hidden = true; el.innerHTML = ''; return; }
+  el.hidden = false;
+  const fin = all.filter(x => x.s.final);
+  const groups = {
+    bye: fin.filter(x => x.s.key === 'bye'),
+    playing: fin.filter(x => x.s.key === 'playing'),
+    missed: fin.filter(x => x.s.key === 'missed'),
+    wait: all.filter(x => !x.s.final)
+  };
+  const bySeed = (a, b) => (a.s.seed || 99) - (b.s.seed || 99) || a.lg.name.localeCompare(b.lg.name);
+  Object.values(groups).forEach(g => g.sort(bySeed));
+  const WAIT_ORDER = { byeLocked: 0, in: 1, inNoBye: 1, alive: 2, out: 3 };
+  groups.wait.sort((a, b) => WAIT_ORDER[a.s.key] - WAIT_ORDER[b.s.key] || (b.s.po ?? 0) - (a.s.po ?? 0) || bySeed(a, b));
+  const inN = all.filter(x => playoffChipMatch(x.s, 'in')).length;
+  const byeN = all.filter(x => playoffChipMatch(x.s, 'bye')).length;
+  const wk = poCommonWeek(all);
+  const head = `In the playoffs in ${inN} of ${all.length} league${all.length === 1 ? '' : 's'} · ${byeN} Week ${wk} bye${byeN === 1 ? '' : 's'}`;
+  const tabs = [['bye', 'Byes'], ['playing', 'Playing'], ['missed', 'Missed'], ['wait', 'Waiting']].filter(([k]) => k !== 'wait' || groups.wait.length);
+  // Your last tab choice sticks; otherwise the first one with something in it.
+  const tab = tabs.some(([k]) => k === poTab) ? poTab
+    : (['playing', 'bye', 'wait', 'missed'].find(k => tabs.some(([t]) => t === k) && groups[k].length) || 'bye');
+  const rec = r => `${r.w}-${r.l}${r.t ? '-' + r.t : ''}`;
+  const sub = x => {
+    const s = x.s;
+    if (s.key === 'bye') return `#${s.seed} seed · bye in Week ${s.week}`;
+    if (s.key === 'playing') return `#${s.seed} seed${s.oppName ? ` vs ${escapeHtml(s.oppName)}` : ''}${s.alive ? '' : ' · out'}`;
+    if (s.key === 'missed') return `${ordinal(s.seed)} of ${s.n} · ${rec(s.record)}${missedAutoOff.has(x.lg.league_id) ? ' · turned off' : ''}`;
+    return `${ordinal(s.seed)} of ${s.n} · ${rec(s.record)}`;
+  };
+  const tagCls = { byeLocked: 'good', in: 'good', inNoBye: 'good', alive: 'warn', out: 'bad' };
+  const rows = groups[tab].map(x => `<a class="mp-row" href="https://sleeper.com/leagues/${encodeURIComponent(x.lg.league_id)}/matchup" target="_blank" rel="noopener">
+      <span class="mp-main"><span class="mp-name">${escapeHtml(x.lg.name)}</span><span class="mp-sub">${sub(x)}</span></span>
+      ${tab === 'wait' ? `<span class="rt ${tagCls[x.s.key] || 'dim'}">${escapeHtml(poStatusText(x.s))}</span>` : ''}<span class="mp-go" aria-hidden="true">↗</span></a>`).join('');
+  const empty = { bye: 'No Week ' + wk + ' byes.', playing: 'No round-1 games.', missed: 'You made the playoffs everywhere the bracket is out.', wait: 'Every league is final.' }[tab];
+  el.innerHTML = `<details class="mp-card"${poOpen ? ' open' : ''}><summary><span class="mp-title">🏆 Your playoffs</span><span class="mp-head">${head}</span></summary>
+    <div class="mp-tabs" role="tablist" aria-label="Your playoffs">${tabs.map(([k, t]) => `<button type="button" role="tab" data-mp-tab="${k}" class="${k === tab ? 'on' : ''}" aria-selected="${k === tab}">${t} <span>${groups[k].length}</span></button>`).join('')}</div>
+    ${tab === 'wait' ? `<div class="mp-note">Regular season not final yet. Exact math: a spot is locked when fewer teams than there are spots can still reach your win total.</div>` : ''}
+    <div class="mp-list">${rows || `<div class="cw-none">${empty}</div>`}</div></details>`;
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-mp-tab]'); if (!t) return;
+  poTab = t.dataset.mpTab;
+  try { localStorage.setItem(PO_TAB_KEY, poTab); } catch (_) {}
+  renderMyPlayoffs();
+});
+document.addEventListener('toggle', e => {
+  if (!e.target.matches || !e.target.matches('.mp-card')) return;
+  poOpen = e.target.open;
+  try { localStorage.setItem(PO_OPEN_KEY, poOpen ? '1' : '0'); } catch (_) {}
+}, true);
+
+// ---------- playoff filter chips on the league list ----------
+const PO_CHIP_LABEL = { any: 'Any', in: 'In playoffs', bye: null, playing: null, alive: 'Still alive' };
+function poChipLabel(c, wk) { return c === 'bye' ? `Week ${wk} bye` : c === 'playing' ? `Playing Week ${wk}` : PO_CHIP_LABEL[c]; }
+function poChipFilter(lg) { return poChip === 'any' || playoffChipMatch(playoffStatusFor(lg), poChip); }
+function poChipsHtml(selected) {
+  const all = playoffStatuses();
+  if (!all.length) return '';
+  const wk = poCommonWeek(all);
+  const sel = playoffStatuses(selected);
+  const n = c => sel.filter(x => playoffChipMatch(x.s, c)).length;
+  const matchAll = poChip === 'any' ? [] : all.filter(x => playoffChipMatch(x.s, poChip));
+  const onlyThese = poChip !== 'any' && matchAll.length && !(matchAll.length === selectedLeagueIds.size && matchAll.every(x => selectedLeagueIds.has(x.lg.league_id)))
+    ? `<button type="button" class="po-only" data-po-only>Show only these ${matchAll.length}</button>` : '';
+  return `<div class="po-chips" role="tablist" aria-label="Playoff filter">${PLAYOFF_CHIPS.map(c => `<button type="button" role="tab" data-po-chip="${c}" class="${c === poChip ? 'on' : ''}" aria-selected="${c === poChip}">${poChipLabel(c, wk)}${c === 'any' ? '' : ` <span>${n(c)}</span>`}</button>`).join('')}</div>${onlyThese}`;
+}
+document.addEventListener('click', e => {
+  const c = e.target.closest('[data-po-chip]');
+  if (c) { poChip = c.dataset.poChip; try { localStorage.setItem(PO_CHIP_KEY, poChip); } catch (_) {} renderLineupsBoard(); return; }
+  if (e.target.closest('[data-po-only]')) {
+    const ids = playoffStatuses().filter(x => playoffChipMatch(x.s, poChip)).map(x => x.lg.league_id);
+    selectedLeagueIds = new Set(ids);
+    missedAutoOff.forEach(id => { if (selectedLeagueIds.has(id)) { missedAutoOff.delete(id); missedKeepOn.add(id); } });
+    buildCheckboxes(); saveOffLeagues(); afterLeagueSelectionChange();
+  }
+});
 try { if (localStorage.getItem(LGVIEW_KEY) === 'race') setLeaguesView('race'); } catch (_) {}
 
 </script>

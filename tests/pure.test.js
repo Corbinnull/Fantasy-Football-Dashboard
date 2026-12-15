@@ -203,3 +203,101 @@ test('buy-ins and payouts', () => {
   assert.deepEqual(F.defaultPayouts(0), [0, 0, 0]);
   assert.equal(F.finExpected([0.2, 0.1, 0.1], [700, 400, 100], 100), 140 + 40 + 10 - 100);
 });
+
+// ---------- Playoffs: season over, bracket, statuses, filter, auto turn-off, injuries ----------
+const rec = (wins, losses, ties = 0) => ({ wins, losses, ties });
+
+test('regular season is over once every week is in the standings', () => {
+  const s = { playoff_week_start: 15, league_average_match: 0 };
+  assert.equal(F.regSeasonGames(s), 14);
+  assert.equal(F.regSeasonOver(s, rec(9, 4)), false);         // week 14 not in yet
+  assert.equal(F.regSeasonOver(s, rec(9, 5)), true);
+  assert.equal(F.regSeasonOver(s, rec(8, 5, 1)), true);       // ties count as games
+  assert.equal(F.regSeasonOver({ playoff_week_start: 16 }, rec(9, 5)), false);
+});
+
+test('median leagues need twice the games', () => {
+  const s = { playoff_week_start: 15, league_average_match: 1 };
+  assert.equal(F.regSeasonGames(s), 28);
+  assert.equal(F.regSeasonOver(s, rec(9, 5)), false);         // 14 games = only half the season
+  assert.equal(F.regSeasonOver(s, rec(18, 9)), false);
+  assert.equal(F.regSeasonOver(s, rec(18, 10)), true);
+});
+
+// 6-team bracket, seeds 1 and 2 (rosters 7 and 2) on byes.
+const BRACKET = [
+  { r: 1, m: 1, t1: 3, t2: 6 }, { r: 1, m: 2, t1: 4, t2: 5 },
+  { r: 2, m: 3, t1: 7, t2: null, t2_from: { w: 2 } }, { r: 2, m: 4, t1: null, t2: 2, t1_from: { w: 1 } },
+  { r: 2, m: 5, t1: null, t2: null, t1_from: { l: 1 }, t2_from: { l: 2 }, p: 5 }
+];
+
+test('bracket: a bye team is placed straight into round 2', () => {
+  assert.deepEqual(F.bracketSpot(BRACKET, 7), { kind: 'bye', opp: null, alive: true });
+  assert.deepEqual(F.bracketSpot(BRACKET, 2), { kind: 'bye', opp: null, alive: true });   // t2 slot
+});
+
+test('bracket: a round-1 team gets its opponent', () => {
+  assert.deepEqual(F.bracketSpot(BRACKET, 6), { kind: 'playing', opp: 3, alive: true });
+  assert.deepEqual(F.bracketSpot(BRACKET, 4), { kind: 'playing', opp: 5, alive: true });
+  // Round 1 played: the winner has moved into round 2 (from a game), but is still a round-1 team.
+  const after = BRACKET.map(g => g.m === 1 ? { ...g, w: 6, l: 3 } : g.m === 4 ? { ...g, t1: 6 } : g);
+  assert.deepEqual(F.bracketSpot(after, 6), { kind: 'playing', opp: 3, alive: true });
+  assert.deepEqual(F.bracketSpot(after, 3), { kind: 'playing', opp: 6, alive: false });
+});
+
+test('bracket: a team not in it missed; no bracket yet → null', () => {
+  assert.deepEqual(F.bracketSpot(BRACKET, 9), { kind: 'missed', opp: null, alive: false });
+  assert.equal(F.bracketSpot(null, 1), null);
+  assert.equal(F.bracketSpot([], 1), null);
+});
+
+test('seed = place in the standings by wins, then points for', () => {
+  const r = (id, w, pf) => ({ roster_id: id, settings: { wins: w, fpts: pf, fpts_decimal: 0 } });
+  const rosters = [r(1, 9, 1500), r(2, 10, 1400), r(3, 9, 1600), r(4, 5, 1700)];
+  assert.equal(F.standingsSeed(rosters, 2), 1);
+  assert.equal(F.standingsSeed(rosters, 3), 2);
+  assert.equal(F.standingsSeed(rosters, 1), 3);
+  assert.equal(F.standingsSeed(rosters, 4), 4);
+});
+
+test('before the bracket: bye locked / in / alive / out from the clinch math', () => {
+  // 12 teams, 6 make it, 2 byes, 1 game left
+  assert.equal(F.prelimPlayoffStatus([11, 8, 8, 7, 7, 6, 6, 5, 5, 4, 3, 2], 0, 6, 2, 1), 'byeLocked');
+  assert.equal(F.prelimPlayoffStatus([9, 11, 10, 10, 9, 8, 7, 7, 6, 5, 4, 3], 0, 6, 2, 1), 'in');
+  assert.equal(F.prelimPlayoffStatus([9, 12, 11, 10, 6, 6, 6, 6, 6, 5, 4, 3], 0, 6, 2, 1), 'inNoBye');
+  assert.equal(F.prelimPlayoffStatus([8, 9, 9, 8, 8, 8, 8, 7, 6, 5, 4, 3], 0, 6, 2, 1), 'alive');
+  assert.equal(F.prelimPlayoffStatus([3, 10, 9, 9, 8, 8, 7, 6, 5, 5, 4, 3], 0, 6, 2, 1), 'out');
+});
+
+test('playoff filter chips', () => {
+  const S = (key, final, alive = true) => ({ key, final, alive });
+  const bye = S('bye', true), playing = S('playing', true), lost = S('playing', true, false), missed = S('missed', true, false);
+  const locked = S('byeLocked', false), inn = S('in', false), noBye = S('inNoBye', false), alive = S('alive', false), out = S('out', false, false);
+  const all = [bye, playing, lost, missed, locked, inn, noBye, alive, out];
+  const pick = chip => all.filter(s => F.playoffChipMatch(s, chip));
+  assert.deepEqual(pick('any'), all);
+  assert.deepEqual(pick('in'), [bye, playing, lost, locked, inn, noBye]);
+  assert.deepEqual(pick('bye'), [bye, locked]);
+  assert.deepEqual(pick('playing'), [playing, lost, noBye]);
+  assert.deepEqual(pick('alive'), [bye, playing, locked, inn, noBye, alive]);
+  assert.equal(F.playoffChipMatch(null, 'in'), false);
+  assert.equal(F.playoffChipMatch(null, 'any'), true);
+});
+
+test('auto turn-off: missed or eliminated leagues that are on, unless switched back on or the setting is off', () => {
+  const statuses = { A: 'missed', B: 'bye', C: 'out', D: 'alive', E: 'missed' };
+  const on = new Set(['A', 'B', 'C', 'D']);                    // E is already off
+  assert.deepEqual(F.missedToTurnOff(statuses, on, new Set(), true), ['A', 'C']);
+  assert.deepEqual(F.missedToTurnOff(statuses, on, new Set(['A']), true), ['C']);
+  assert.deepEqual(F.missedToTurnOff(statuses, on, new Set(), false), []);
+});
+
+test("injury flag skips starters whose game has started", () => {
+  const players = [
+    { id: 1, starting: true, out: true, locked: true },       // hurt during his game: can't be benched
+    { id: 2, starting: true, out: true, locked: false },      // out, game not started → flag
+    { id: 3, starting: false, out: true, locked: false },     // bench: never flagged
+    { id: 4, starting: true, out: false, locked: false }
+  ];
+  assert.deepEqual(F.injuryFlagged(players, p => p.out, p => p.locked).map(p => p.id), [2]);
+});

@@ -4,70 +4,15 @@
 // Run with: node --test tests/   (set SHOTS=dir to save phone-size screenshots)
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const http = require('http');
-const fs = require('fs');
 const path = require('path');
-const { build, espn } = require('./fixture');
-
-let playwright = null;
-try { playwright = require('playwright'); } catch (_) {}
-
-const ROOT = path.join(__dirname, '..');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.webmanifest': 'application/manifest+json', '.png': 'image/png' };
-
-function serve() {
-  return new Promise(res => {
-    const srv = http.createServer((req, out) => {
-      const p = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]).replace(/^\/$/, '/index.html'));
-      if (!p.startsWith(ROOT) || !fs.existsSync(p)) { out.writeHead(404); out.end(); return; }
-      out.writeHead(200, { 'content-type': TYPES[path.extname(p)] || 'application/octet-stream' });
-      fs.createReadStream(p).pipe(out);
-    }).listen(0, '127.0.0.1', () => res(srv));
-  });
-}
-
-function sleeperRoutes(data) {
-  return url => {
-    const u = new URL(url), p = u.pathname.replace(/^\/v1/, '');
-    let m;
-    if (u.hostname === 'site.api.espn.com') return espn();
-    if (u.hostname !== 'api.sleeper.app') return null;
-    if (p === '/state/nfl') return { season: '2026', week: 12, display_week: 12 };
-    if (p.startsWith('/projections/')) return [];
-    if (p === '/players/nfl') return data.players;
-    if ((m = p.match(/^\/user\/([^/]+)$/))) return { user_id: 'u0', username: m[1], display_name: 'blueface37' };
-    if (p.match(/^\/user\/u0\/leagues\/nfl\/\d+$/)) return data.leagues;
-    if ((m = p.match(/^\/league\/(\w+)\/rosters$/))) return data.rosters[m[1]];
-    if ((m = p.match(/^\/league\/(\w+)\/users$/))) return data.users[m[1]];
-    if ((m = p.match(/^\/league\/(\w+)\/matchups\/(\d+)$/))) return data.matchups[m[1]][m[2]] || [];
-    if (p.match(/^\/league\/\w+\/transactions\/\d+$/)) return [];
-    if ((m = p.match(/^\/league\/(\w+)$/))) return data.leagues.find(l => l.league_id === m[1]);
-    if (p.match(/^\/players\/nfl\/trending/)) return [];
-    return [];
-  };
-}
+const { build } = require('./fixture');
+const { playwright, openApp } = require('./browser');
 
 test('every new screen renders against made-up league data', { skip: !playwright && 'Playwright not installed', timeout: 180000 }, async () => {
-  const data = build(), route = sleeperRoutes(data);
-  const srv = await serve();
-  const base = `http://127.0.0.1:${srv.address().port}/`;
-  const browser = await playwright.chromium.launch();
   const shots = process.env.SHOTS;
+  // This test checks the screens with all 3 leagues on; turning leagues off on its own is tested in playoffs.test.js.
+  const { page, errors, close } = await openApp(build(), { storage: { 'fantasy-hq-auto-off-out-v1': '0' } });
   try {
-    const ctx = await browser.newContext({ serviceWorkers: 'block', viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
-    await ctx.addInitScript(() => { try { localStorage.setItem('fantasy-hq-username-v1', 'blueface37'); } catch (_) {} });
-    await ctx.route('**/*', r => {
-      const url = r.request().url();
-      if (url.startsWith(base)) return r.continue();
-      const body = route(url);
-      if (body == null) return r.fulfill({ status: 404, body: '' });
-      return r.fulfill({ status: 200, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(body) });
-    });
-    const page = await ctx.newPage();
-    const errors = [];
-    page.on('pageerror', e => errors.push(String(e && e.stack || e)));
-    page.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errors.push(m.text()); });
-    await page.goto(base);
     await page.waitForFunction(() => typeof raceUpdatedAt !== 'undefined' && raceUpdatedAt > 0 && !raceRunning, null, { timeout: 120000 });
 
     // Simulation results for every league
@@ -85,27 +30,43 @@ test('every new screen renders against made-up league data', { skip: !playwright
     await page.evaluate(() => showHQTab('lineups', true));
     await page.waitForSelector('#board .lg-row');
     assert.match(await page.textContent('#board'), /1st|2nd|3rd|\dth/);
+    // The odds filters are folded under "More filters"
+    await page.click('#lgFilters .lg-more-filters > summary');
     assert.ok(await page.isVisible('#lgFilters select[data-race-filter="place"]'));
+    // Leagues with under a 1% shot get turned off automatically, so count only the ones still on.
+    const onIds = await page.evaluate(() => [...selectedLeagueIds]);
     await page.selectOption('#lgFilters select[data-race-filter="place"]', '7');
     const shownWith7 = await page.$$eval('#board .lg-row', els => els.length);
-    const want7 = races.filter(r => r.place >= 7).length;
+    const want7 = races.filter(r => r.place >= 7 && onIds.includes(r.id)).length;
     assert.equal(shownWith7, want7);
     await page.click('#lgFiltersClear');
-    assert.equal(await page.$$eval('#board .lg-row', els => els.length), 3);
+    assert.equal(await page.$$eval('#board .lg-row', els => els.length), onIds.length);
     if (shots) await page.screenshot({ path: path.join(shots, 'leagues.png'), fullPage: true });
 
     // Playoff race view
     await page.click('#lgSwitch [data-lgview="race"]');
-    await page.waitForSelector('#raceTable tbody tr');
-    assert.equal(await page.$$eval('#raceTable tbody tr', els => els.length), 3);
+    // Phone: one card per league, sorted with a menu
+    await page.waitForSelector('#raceCards .rc-card');
+    assert.equal(await page.$$eval('#raceCards .rc-card', els => els.length), 3);
+    assert.equal(await page.isVisible('#raceTable'), false);
     assert.match(await page.textContent('#raceClinch'), /Clinch watch/);
     assert.match(await page.textContent('#raceScen'), /clinch scenarios/i);
     assert.match(await page.textContent('#racePath'), /Path to a bye/);
-    await page.click('#raceTable th[data-race-sort="po"]');
-    assert.match(await page.textContent('#raceTable thead'), /Playoffs ▲/);
+    await page.selectOption('#raceSortSel', 'po');
+    const cardOrder = await page.$$eval('#raceCards .rc-card', els => els.map(e => e.dataset.openLeague));
+    const byPo = races.slice().sort((a, b) => b.po - a.po).map(r => r.id);
+    assert.equal(cardOrder[0], byPo[0]);
     if (shots) await page.screenshot({ path: path.join(shots, 'race.png'), fullPage: true });
+    // Wider screens: the sortable table
+    await page.setViewportSize({ width: 1200, height: 900 });
+    await page.waitForSelector('#raceTable tbody tr');
+    assert.equal(await page.$$eval('#raceTable tbody tr', els => els.length), 3);
+    assert.match(await page.textContent('#raceTable thead'), /Playoffs ▲/);
+    await page.click('#raceTable th[data-race-sort="po"]');
+    assert.match(await page.textContent('#raceTable thead'), /Playoffs ▼/);
+    await page.setViewportSize({ width: 390, height: 844 });
     // League page
-    await page.click('#raceTable tbody tr[data-open-league="L1"]');
+    await page.click('#raceCards .rc-card[data-open-league="L1"]');
     await page.waitForSelector('#lgBody .lgd-race');
     assert.match(await page.textContent('#lgBody'), /without .*Puka Nacua/);
     if (shots) await page.screenshot({ path: path.join(shots, 'league.png'), fullPage: true });
@@ -147,11 +108,10 @@ test('every new screen renders against made-up league data', { skip: !playwright
 
     // Hiding a league still works and the race view follows it
     await page.evaluate(() => { selectedLeagueIds.delete('L3'); showHQTab('lineups', true); setLeaguesView('race'); });
-    assert.equal(await page.$$eval('#raceTable tbody tr', els => els.length), 2);
+    assert.equal(await page.$$eval('#raceCards .rc-card', els => els.length), 2);
 
     assert.deepEqual(errors, []);
   } finally {
-    await browser.close();
-    srv.close();
+    await close();
   }
 });
